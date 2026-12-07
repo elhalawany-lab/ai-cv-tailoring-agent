@@ -276,7 +276,7 @@ function jdKeys(jd){const cnt={};let reqTxt="";
  const lines=jd.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
  const body=lines.length>=4?lines.slice(2).join("\n"):jd;
  for(const l of lines)if(/requir|qualif|must|skills|مطلوب|المؤهلات|الشروط|المسؤوليات|خبرة/i.test(l))reqTxt+=" "+l;
- const bump=(w,inc)=>{w=nz(w);if(!w||w.length<3||STOP.has(w)||ARSTOP.has(w)||/^\d+$/.test(w))return;cnt[w]=(cnt[w]||0)+inc};
+ const bump=(w,inc)=>{w=nz(w).replace(/^[.\-:\/]+/,"").replace(/[.\-:\/]+$/,"");if(!w||w.length<3||STOP.has(w)||ARSTOP.has(w)||/^\d+$/.test(w))return;cnt[w]=(cnt[w]||0)+inc};
  for(const m of body.match(/[A-Za-z][A-Za-z0-9+#.\/-]{1,}/g)||[])bump(m,1);
  for(const m of body.match(/[\u0600-\u06FF]{3,}/g)||[])bump(m,1);
  for(const m of jd.match(CERTRE)||[])bump(m,6);
