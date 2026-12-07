@@ -298,8 +298,11 @@ function yearsReq(t){const s=(t||"").toLowerCase();
  m=s.match(P);if(m)return +m[1];
  return 0}
 function yearsCV(t){const re=/(\d{1,2})\/(\d{4})\s*[-\u2013\u2014]+\s*(?:(\d{1,2})\/(\d{4})|present|current|now|\u0627\u0644\u062d\u0627\u0644\u064a|\u0627\u0644\u0627\u0646)/gi;
+ const re2=/(?:^|[^\d\/])(\d{4})\s*[-\u2013\u2014]+\s*((?:\d{4})|present|current|now|\u0627\u0644\u062d\u0627\u0644\u064a|\u0627\u0644\u0627\u0646)/gi;
+ const now=()=>new Date().getFullYear()+new Date().getMonth()/12;
  let mn=9e9,mx=0,m;while((m=re.exec(t))){const a=+m[2]+(+m[1]-1)/12;if(a<mn)mn=a;
- const b=m[3]?+m[4]+(+m[3]-1)/12:(new Date().getFullYear()+new Date().getMonth()/12);if(b>mx)mx=b}
+ const b=m[3]?+m[4]+(+m[3]-1)/12:now();if(b>mx)mx=b}
+ while((m=re2.exec(t))){const a=+m[1];if(a<mn)mn=a;const b=/^\d{4}$/.test(m[2])?+m[2]:now();if(b>mx)mx=b}
  return mx>mn?Math.round((mx-mn)*10)/10:0}
 function atsScore(){const t=T[L],box=$("score"),jd=$("jd").value.trim(),cvt=doc.map(z=>z.x).join("\n");
  if(!cvt){box.classList.add("hide");return}
