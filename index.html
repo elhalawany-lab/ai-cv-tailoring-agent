@@ -287,7 +287,16 @@ function has(cv,k){if(cv.includes(k))return true;const s=k.replace(/(ing|ed|ers|
 function jdTitle(jd){const L2=jd.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
  for(const l of L2)if(l.length<95&&/(engineer|manager|specialist|supervisor|technician|inspector|coordinator|lead|مهندس|مدير|مشرف|فني|مفتش|أخصائي|اخصائي|مسؤول)/i.test(l))return l;
  return L2[0]||""}
-function yearsReq(t){const m=nz(t).match(/(\d{1,2})\s*\+?\s*(?:years?|yrs?|سنوات|سنه|عام)/);return m?+m[1]:0}
+function yearsReq(t){const s=(t||"").toLowerCase();
+ const R=/(\d{1,2})\s*(?:-|–|—|to|الى|إلى)\s*(\d{1,2})\s*\+?\s*(?:years?|yrs?|سنوات|سنه|سنة|عام)/;
+ const E=/(\d{1,2})\s*\+?\s*(?:years?|yrs?|سنوات|سنه|سنة|عام)\s+(?:of\s+)?(?:experience|exp\b|خبرة|خبره)/;
+ const A=/(?:خبرة|خبره)\s*(?:لا تقل عن|بحد أدنى|على الأقل)?\s*(\d{1,2})\s*\+?\s*(?:سنوات|سنه|سنة|عام)/;
+ const P=/(\d{1,2})\s*\+\s*(?:years?|yrs?|سنوات|سنه|سنة|عام)/;
+ let m=s.match(R);if(m)return Math.max(+m[1],+m[2]);
+ m=s.match(E);if(m)return +m[1];
+ m=s.match(A);if(m)return +m[1];
+ m=s.match(P);if(m)return +m[1];
+ return 0}
 function yearsCV(t){const re=/(\d{1,2})\/(\d{4})\s*[-\u2013\u2014]+\s*(?:(\d{1,2})\/(\d{4})|present|current|now|\u0627\u0644\u062d\u0627\u0644\u064a|\u0627\u0644\u0627\u0646)/gi;
  let mn=9e9,mx=0,m;while((m=re.exec(t))){const a=+m[2]+(+m[1]-1)/12;if(a<mn)mn=a;
  const b=m[3]?+m[4]+(+m[3]-1)/12:(new Date().getFullYear()+new Date().getMonth()/12);if(b>mx)mx=b}
