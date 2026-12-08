@@ -62,7 +62,7 @@ label{display:block;font-weight:600;margin:8px 0 4px}.st{font-size:13px;color:#4
  <label id="l_pro"></label><input type="file" id="f_pro" accept=".md,.txt"><div class="st" id="s_pro"></div>
  <p><button class="btn alt" id="clr"></button></p>
  <hr><h3 id="aih"></h3><p class="st" id="ainote"></p>
- <label id="l_prov"></label><select id="prov"><option value="">â</option><option value="gemini">Google Gemini (free tier)</option><option value="or">OpenRouter (free models)</option></select>
+ <label id="l_prov"></label><select id="prov"><option value="">—</option><option value="gemini">Google Gemini (free tier)</option><option value="or">OpenRouter (free models)</option></select>
  <label id="l_key"></label><input type="password" id="key" style="width:100%;padding:10px;border:1px solid #c5cdd9;border-radius:8px" autocomplete="off">
  <label id="l_model"></label><input id="model" list="mlist" style="width:100%;padding:10px;border:1px solid #c5cdd9;border-radius:8px" autocomplete="off"><datalist id="mlist"></datalist>
  <p><button class="btn alt" id="lm"></button> <button class="btn alt" id="rk"></button></p><div class="st" id="aist"></div>
@@ -77,7 +77,7 @@ label{display:block;font-weight:600;margin:8px 0 4px}.st{font-size:13px;color:#4
  <input type="file" id="f_img" accept="image/*" capture="environment" style="display:none">
  <button class="btn alt sm" id="ocrb"></button></div>
  <div class="st" id="imgst"></div>
- <div class="row"><div><label id="l_cvl"></label><select id="cvl"><option value="en">English</option><option value="ar">Ø§ÙØ¹Ø±Ø¨ÙØ©</option></select></div>
+ <div class="row"><div><label id="l_cvl"></label><select id="cvl"><option value="en">English</option><option value="ar">العربية</option></select></div>
  <div><label id="l_sec"></label><select id="sec"><option value="">Auto (from JD)</option><option>RMC</option><option>PLASTIC</option><option>MEP</option><option>CONSTRUCTION</option><option>PHARMA</option><option>ELECTRICAL</option><option>METAL</option></select></div></div>
  <p><button class="btn" id="mk"></button></p></div>
  <div class="card hide" id="outc"><div class="st" id="plen"></div><textarea id="prompt" readonly></textarea>
@@ -97,7 +97,7 @@ label{display:block;font-weight:600;margin:8px 0 4px}.st{font-size:13px;color:#4
 <section id="letter" class="hide">
  <div class="card">
   <h3 id="l_h"></h3><p class="st" id="l_note"></p>
-  <div class="row"><div><label id="l_lang"></label><select id="llang"><option value="en">English</option><option value="ar">Ø§ÙØ¹Ø±Ø¨ÙØ©</option></select></div>
+  <div class="row"><div><label id="l_lang"></label><select id="llang"><option value="en">English</option><option value="ar">العربية</option></select></div>
   <div><label id="l_city"></label><input id="lcity" style="padding:10px;border:1px solid #c5cdd9;border-radius:8px"></div></div>
   <label id="l_comp"></label><input id="lcomp" style="width:100%;padding:10px;border:1px solid #c5cdd9;border-radius:8px" autocomplete="off">
   <label id="l_rel"></label><textarea id="lrel" style="min-height:80px"></textarea>
@@ -109,36 +109,36 @@ label{display:block;font-weight:600;margin:8px 0 4px}.st{font-size:13px;color:#4
 </section>
 </main>
 <script>
-const T={ar:{ttl:"AI - CV Tailoring Agent",lang:"English",tabs:["Ø§ÙØ¥Ø¹Ø¯Ø§Ø¯","Ø¨ÙØ§Ø¡ Ø§ÙØ·ÙØ¨","Ø§ÙØ³ÙØ±Ø© ÙØ§ÙØªØµØ¯ÙØ±","Ø®Ø·Ø§Ø¨ Ø§ÙØ®ÙÙØ¬"],
-priv:"ÙÙÙØ§ØªÙ Ø¨ØªØªØ­ÙØ¸ Ø¹ÙÙ Ø¬ÙØ§Ø²Ù ÙÙØ· (Ø¯Ø§Ø®Ù Ø§ÙÙØªØµÙØ­). Ø§ÙØªØ·Ø¨ÙÙ ÙÙØ³Ù ÙÙÙÙÙØ´ Ø£Ù Ø¨ÙØ§ÙØ§Øª Ø´Ø®ØµÙØ©Ø ÙÙÙÙØ´ Ø­Ø§Ø¬Ø© Ø¨ØªØªØ±ÙØ¹ ÙØ£Ù Ø³ÙØ±ÙØ±Ø Ø¥ÙØ§ ÙÙ Ø¶ØºØ·Øª Ø²Ø± Ø§ÙØªÙÙÙØ¯ Ø¨Ø§ÙØ°ÙØ§Ø¡ Ø§ÙØ§ØµØ·ÙØ§Ø¹Ù (ÙÙØªÙØ§ Ø§ÙØ·ÙØ¨ Ø¨ÙØªØ¨Ø¹Øª ÙÙÙØ²ÙØ¯ Ø§ÙÙÙ Ø§Ø®ØªØ±ØªÙ).",
-eng:"ÙÙÙ Ø§ÙÙØ­Ø±Ù (ai_cv_engine)",pro:"Ø§ÙÙÙÙ Ø§ÙØ´Ø®ØµÙ (master profile)",ok:"ÙØ­ÙÙÙ",no:"ØºÙØ± ÙØ­ÙÙÙ",clr:"ÙØ³Ø­ Ø§ÙÙÙÙØ§Øª ÙÙ Ø§ÙØ¬ÙØ§Ø²",
-jd:"Ø§ÙØµÙ ÙØµÙ Ø§ÙÙØ¸ÙÙØ© ÙÙØ§",cvl:"ÙØºØ© Ø§ÙØ³ÙØ±Ø©",sec:"Ø§ÙÙØ·Ø§Ø¹",mk:"Ø¬ÙÙØ² Ø§ÙØ·ÙØ¨",cp:"ÙØ³Ø® Ø§ÙØ·ÙØ¨",copied:"ØªÙ Ø§ÙÙØ³Ø® â",
-hint:"Ø§ÙØµÙ Ø§ÙØ·ÙØ¨ ÙÙ ChatGPT Ø£Ù ClaudeØ ÙØ¨Ø¹Ø¯ÙÙ Ø§ÙØ³Ø® Ø§ÙØ±Ø¯ ÙØ§Ø±Ø¬Ø¹ ÙÙØªØ¨ÙÙØ¨ Ø§ÙØªØ§ÙÙ.",rep:"Ø§ÙØµÙ Ø±Ø¯ Ø§ÙØ°ÙØ§Ø¡ Ø§ÙØ§ØµØ·ÙØ§Ø¹Ù ÙÙØ§",go:"Ø¹Ø±Ø¶ Ø§ÙØ³ÙØ±Ø©",
-dx:"ØªØµØ¯ÙØ± DOCX",pdf:"ØªØµØ¯ÙØ± PDF (Ø·Ø¨Ø§Ø¹Ø© â Ø­ÙØ¸ PDF)",need:"Ø­ÙÙÙ Ø§ÙÙÙÙÙÙ Ø§ÙØ£ÙÙ ÙÙ Ø§ÙØ¥Ø¹Ø¯Ø§Ø¯.",needjd:"Ø§ÙØµÙ ÙØµÙ Ø§ÙÙØ¸ÙÙØ©.",
-pnote:"Ø±Ø§Ø¬Ø¹ Ø§ÙØ³ÙØ±Ø© Ø¨Ø¹ÙÙ Ø¨Ø´Ø±ÙØ© ÙØ¨Ù Ø§ÙØ¥Ø±Ø³Ø§Ù. Ø§ÙÙØµ ÙÙÙÙ ØªØ¹Ø¯ÙÙ ÙÙ Ø®Ø§ÙØ© Ø§ÙØ±Ø¯ ÙØªØ¶ØºØ· Ø¹Ø±Ø¶ ØªØ§ÙÙ.",chars:"Ø­Ø¬Ù Ø§ÙØ·ÙØ¨: ",aih:"Ø§ÙØ°ÙØ§Ø¡ Ø§ÙØ§ØµØ·ÙØ§Ø¹Ù (Ø§Ø®ØªÙØ§Ø±Ù)",
-ainote:"ÙÙ Ø¹ÙØ¯Ù ÙÙØªØ§Ø­ API ÙØ¬Ø§ÙÙ. Ø§ÙÙÙØªØ§Ø­ Ø¨ÙØªØ­ÙØ¸ ÙÙ Ø§ÙÙØªØµÙØ­ Ø¹ÙÙ Ø¬ÙØ§Ø²Ù Ø¨Ø³Ø ÙÙØ´ Ø¨ÙØªØ¨Ø¹Øª ØºÙØ± ÙÙØ²ÙØ¯ Ø§ÙØ®Ø¯ÙØ© Ø§ÙÙÙ ØªØ®ØªØ§Ø±Ù.",
-prov:"Ø§ÙÙØ²ÙØ¯",key:"ÙÙØªØ§Ø­ API",model:"Ø§ÙÙÙÙØ°Ø¬",lm:"Ø­ÙÙÙ Ø§ÙÙÙØ§Ø°Ø¬ Ø§ÙÙØªØ§Ø­Ø©",rk:"Ø§ÙØ³Ø­ Ø§ÙÙÙØªØ§Ø­",
-warn:"ØªÙØ¨ÙÙ Ø®ØµÙØµÙØ©: Ø§ÙØ·ÙØ¨ ÙÙÙ Ø³ÙØ±ØªÙ Ø§ÙÙØ§ÙÙØ© (Ø§Ø³ÙØ ØªÙÙÙÙÙØ Ø¥ÙÙÙÙØ Ø®Ø¨Ø±Ø§Øª). ÙÙ Gemini Ø§ÙÙØ¬Ø§ÙÙØ Ø¬ÙØ¬Ù Ø¨ØªÙÙÙ ÙÙ Ø´Ø±ÙØ·ÙØ§ Ø¥ÙÙØ§ Ø¨ØªØ³ØªØ®Ø¯Ù Ø§ÙÙØ¯Ø®ÙØ§Øª ÙØ§ÙÙØ®Ø±Ø¬Ø§Øª ÙØªØ­Ø³ÙÙ ÙÙØªØ¬Ø§ØªÙØ§Ø ÙÙÙÙÙ ÙØ±Ø§Ø¬Ø¹ÙÙ Ø¨Ø´Ø± ÙÙØ±ÙÙØ§. ÙÙ OpenRouter Ø§ÙÙÙØ§Ø°Ø¬ Ø§ÙÙØ¬Ø§ÙÙØ© Ø¨ØªØªÙØ¬Ù ÙÙØ²ÙØ¯ÙÙØ ÙØ¨Ø¹Ø¶ÙÙ ÙÙÙÙ ÙØ³Ø¬Ù Ø£Ù ÙØªØ¯Ø±Ø¨ Ø¹ÙÙ Ø§ÙØ¨ÙØ§ÙØ§Øª Ø­Ø³Ø¨ Ø³ÙØ§Ø³ØªÙ. ÙÙ Ø¯Ù ÙØ´ ÙÙØ§Ø³Ø¨Ø Ø§Ø³ØªØ®Ø¯Ù Ø§ÙÙØ³Ø® ÙØ§ÙÙØµÙ ÙÙ ChatGPT Ø£Ù Claude.",
-gen:"ÙÙÙØ¯ Ø§ÙØ³ÙØ±Ø© Ø¨Ø§ÙØ°ÙØ§Ø¡ Ø§ÙØ§ØµØ·ÙØ§Ø¹Ù",gwait:"Ø¨ÙØªÙ Ø§ÙØªÙÙÙØ¯â¦ (ÙÙÙÙ ÙØ§Ø®Ø¯ Ø¯ÙÙÙØ©)",gdone:"ØªÙ. Ø§ÙØ±Ø¯ Ø§ØªØ­Ø· ÙÙ ØªØ¨ÙÙØ¨ Ø§ÙØ³ÙØ±Ø© ÙØ§ÙØªØµØ¯ÙØ±.",
-nokey:"Ø§Ø®ØªØ§Ø± Ø§ÙÙØ²ÙØ¯ ÙØ§ÙØªØ¨ Ø§ÙÙÙØªØ§Ø­ ÙÙ Ø§ÙØ¥Ø¹Ø¯Ø§Ø¯.",kwt:"ÙØ·Ø§Ø¨ÙØ© ÙÙÙØ§Øª Ø§ÙÙØ¸ÙÙØ©",kwc:"ÙÙÙØ§Øª ÙÙØ¬ÙØ¯Ø©",kwm:"ÙÙÙØ§Øª ÙØ§ÙØµØ© (Ø±Ø§Ø¬Ø¹ÙØ§Ø ÙÙØ§ ØªØ¶ÙÙ ØºÙØ± Ø§ÙÙÙ Ø¹ÙØ¯Ù ÙØ¹ÙØ§Ù):",
-e429:"ÙØµÙØª ÙØ­Ø¯ Ø§ÙØ§Ø³ØªØ®Ø¯Ø§Ù Ø§ÙÙØ¬Ø§ÙÙ (Ø·ÙØ¨Ø§Øª ÙÙ Ø§ÙØ¯ÙÙÙØ© Ø£Ù ÙÙ Ø§ÙÙÙÙ). Ø§Ø³ØªÙÙ Ø´ÙÙØ© Ø£Ù Ø¬Ø±Ø¨ ÙÙÙØ°Ø¬ ØªØ§ÙÙ.",e401:"Ø§ÙÙÙØªØ§Ø­ ÙØ±ÙÙØ¶. Ø§ØªØ£ÙØ¯ ÙÙÙ.",
-e400:"Ø§ÙØ·ÙØ¨ ÙØ±ÙÙØ¶Ø ØºØ§ÙØ¨Ø§Ù Ø·ÙÙÙ Ø²ÙØ§Ø¯Ø© Ø¹Ù Ø§ÙÙÙÙØ°Ø¬. Ø¬Ø±Ø¨ ÙÙÙØ°Ø¬ Ø¨Ø³ÙØ§Ù Ø£ÙØ¨Ø±.",etoo:"Ø§ÙØ·ÙØ¨ ÙØ¨ÙØ± Ø¹ÙÙ Ø§ÙÙÙÙØ°Ø¬ Ø¯Ù (ØªÙØ¯ÙØ± Ø§ÙØªÙÙÙØ² Ø£ÙØ¨Ø± ÙÙ Ø­Ø¯Ù). Ø§Ø®ØªØ§Ø± ÙÙÙØ°Ø¬ Ø¨Ø³ÙØ§Ù Ø£ÙØ¨Ø±. Ø§ÙØªØ·Ø¨ÙÙ ÙØ§ Ø¨ÙÙØµÙØ´ ÙÙ ÙÙØ§Ø¹Ø¯ Ø§ÙÙØ­Ø±Ù.",
-enet:"ÙÙÙØ´ Ø§ØªØµØ§Ù Ø¨Ø§ÙÙØ²ÙØ¯. Ø§ØªØ£ÙØ¯ ÙÙ Ø§ÙØ¥ÙØªØ±ÙØª.",eempty:"Ø§ÙÙØ²ÙØ¯ Ø±Ø¬ÙØ¹ Ø±Ø¯ ÙØ§Ø¶Ù.",loaded:"Ø§ÙÙÙØ§Ø°Ø¬ Ø§ØªØ­ÙÙØª: ",ref:"ØªØ­Ø¯ÙØ«",bApp:"Ø¨ÙØ§Ø¡ Ø§ÙØªØ·Ø¨ÙÙ",bExp:"Ø§ÙØ¨ÙØ§Ø¡ Ø¯Ù Ø¨ÙØªÙÙØ¹",bEng:"ÙÙÙ Ø§ÙÙØ­Ø±Ù Ø§ÙÙØ­ÙÙÙ",bPro:"Ø§ÙÙØ§Ø³ØªØ± Ø¨Ø±ÙÙØ§ÙÙ Ø§ÙÙØ­ÙÙÙ",bOk:"ÙØ·Ø§Ø¨Ù",bOld:"Ø£ÙØ¯Ù ÙÙ Ø§ÙÙØªÙÙØ¹ â Ø£Ø¹Ø¯ Ø±ÙØ¹ Ø§ÙÙÙÙ",bUnknown:"Ø§ÙÙØ³Ø®Ø© ÙØ´ ÙÙØ±ÙØ¡Ø©",bNone:"ØºÙØ± ÙØ­ÙÙÙ",bFine:"Ø§ÙÙÙÙØ§Øª Ø§ÙÙØ­ÙÙÙØ© ÙØ·Ø§Ø¨ÙØ© ÙÙØ¨ÙØ§Ø¡ Ø§ÙØ­Ø§ÙÙ.",bNeed:"ÙÙ ÙÙÙ ÙØ§ÙØµ Ø£Ù ÙØ¯ÙÙ. Ø£Ø¹Ø¯ Ø±ÙØ¹Ù ÙÙ ØªØ¨ÙÙØ¨ Ø§ÙØ¥Ø¹Ø¯Ø§Ø¯ Ø¹Ø´Ø§Ù ØªØ´ØªØºÙ Ø¹ÙÙ Ø§ÙÙØ³Ø®Ø© Ø§ÙØ­Ø§ÙÙØ©.",refGo:"Ø¥Ø¹Ø§Ø¯Ø© Ø§ÙØªØ­ÙÙÙ Ø§ÙØ¢Ù (ØªØ¬Ø§ÙØ² Ø§ÙÙØ§Ø´)",refClose:"Ø¥ØºÙØ§Ù",refNote:"Ø§ÙØªØ­ÙÙÙ Ø¨ÙØªØ¬Ø§ÙØ² ÙØ§Ø´ Ø§ÙÙØªØµÙØ­. ÙÙ Ø§ÙØªØ·Ø¨ÙÙ ÙØªØ«Ø¨Øª Ø¹ÙÙ Ø§ÙØ´Ø§Ø´Ø© Ø§ÙØ±Ø¦ÙØ³ÙØ©Ø Ø§ÙÙÙÙ ÙØ§ÙØªØ­Ù ØªØ§ÙÙ Ø¨Ø¹Ø¯ Ø§ÙØªØ­Ø¯ÙØ«."},
-en:{ttl:"AI - CV Tailoring Agent",lang:"Ø¹Ø±Ø¨Ù",tabs:["Setup","Build prompt","CV & export","Gulf letter"],
+const T={ar:{ttl:"AI - CV Tailoring Agent",lang:"English",tabs:["الإعداد","بناء الطلب","السيرة والتصدير","خطاب الخليج"],
+priv:"ملفاتك بتتحفظ على جهازك فقط (داخل المتصفح). التطبيق نفسه مفيهوش أي بيانات شخصية، ومفيش حاجة بتترفع لأي سيرفر، إلا لو ضغطت زر التوليد بالذكاء الاصطناعي (وقتها الطلب بيتبعت للمزود اللي اخترته).",
+eng:"ملف المحرك (ai_cv_engine)",pro:"الملف الشخصي (master profile)",ok:"محمّل",no:"غير محمّل",clr:"مسح الملفات من الجهاز",
+jd:"الصق وصف الوظيفة هنا",cvl:"لغة السيرة",sec:"القطاع",mk:"جهّز الطلب",cp:"نسخ الطلب",copied:"تم النسخ ✓",
+hint:"الصق الطلب في ChatGPT أو Claude، وبعدين انسخ الرد وارجع للتبويب التالي.",rep:"الصق رد الذكاء الاصطناعي هنا",go:"عرض السيرة",
+dx:"تصدير DOCX",pdf:"تصدير PDF (طباعة → حفظ PDF)",need:"حمّل الملفين الأول من الإعداد.",needjd:"الصق وصف الوظيفة.",
+pnote:"راجع السيرة بعين بشرية قبل الإرسال. النص ممكن تعدله في خانة الرد وتضغط عرض تاني.",chars:"حجم الطلب: ",aih:"الذكاء الاصطناعي (اختياري)",
+ainote:"لو عندك مفتاح API مجاني. المفتاح بيتحفظ في المتصفح على جهازك بس، ومش بيتبعت غير لمزود الخدمة اللي تختاره.",
+prov:"المزود",key:"مفتاح API",model:"النموذج",lm:"حمّل النماذج المتاحة",rk:"امسح المفتاح",
+warn:"تنبيه خصوصية: الطلب فيه سيرتك الكاملة (اسم، تليفون، إيميل، خبرات). في Gemini المجاني، جوجل بتقول في شروطها إنها بتستخدم المدخلات والمخرجات لتحسين منتجاتها، وممكن مراجعين بشر يقروها. في OpenRouter النماذج المجانية بتتوجه لمزودين، وبعضهم ممكن يسجل أو يتدرب على البيانات حسب سياسته. لو ده مش مناسب، استخدم النسخ واللصق في ChatGPT أو Claude.",
+gen:"ولّد السيرة بالذكاء الاصطناعي",gwait:"بيتم التوليد… (ممكن ياخد دقيقة)",gdone:"تم. الرد اتحط في تبويب السيرة والتصدير.",
+nokey:"اختار المزود واكتب المفتاح في الإعداد.",kwt:"مطابقة كلمات الوظيفة",kwc:"كلمات موجودة",kwm:"كلمات ناقصة (راجعها، ولا تضيف غير اللي عندك فعلاً):",
+e429:"وصلت لحد الاستخدام المجاني (طلبات في الدقيقة أو في اليوم). استنى شوية أو جرب نموذج تاني.",e401:"المفتاح مرفوض. اتأكد منه.",
+e400:"الطلب مرفوض، غالباً طويل زيادة عن النموذج. جرب نموذج بسياق أكبر.",etoo:"الطلب كبير على النموذج ده (تقدير التوكنز أكبر من حده). اختار نموذج بسياق أكبر. التطبيق ما بيقصّش من قواعد المحرك.",
+enet:"مفيش اتصال بالمزود. اتأكد من الإنترنت.",eempty:"المزود رجّع رد فاضي.",loaded:"النماذج اتحملت: ",ref:"تحديث",bApp:"بناء التطبيق",bExp:"البناء ده بيتوقع",bEng:"ملف المحرك المحمّل",bPro:"الماستر بروفايل المحمّل",bOk:"مطابق",bOld:"أقدم من المتوقع — أعد رفع الملف",bUnknown:"النسخة مش مقروءة",bNone:"غير محمّل",bFine:"الملفات المحمّلة مطابقة للبناء الحالي.",bNeed:"في ملف ناقص أو قديم. أعد رفعه من تبويب الإعداد عشان تشتغل على النسخة الحالية.",refGo:"إعادة التحميل الآن (تجاوز الكاش)",refClose:"إغلاق",refNote:"التحميل بيتجاوز كاش المتصفح. لو التطبيق متثبت على الشاشة الرئيسية، اقفله وافتحه تاني بعد التحديث."},
+en:{ttl:"AI - CV Tailoring Agent",lang:"عربي",tabs:["Setup","Build prompt","CV & export","Gulf letter"],
 priv:"Your files are stored only on this device (in the browser). The app itself holds no personal data and nothing is uploaded, unless you press the AI generate button (then the prompt is sent to the provider you picked).",
 eng:"Engine file (ai_cv_engine)",pro:"Master profile file",ok:"loaded",no:"not loaded",clr:"Remove files from this device",
-jd:"Paste the job description",cvl:"CV language",sec:"Sector",mk:"Build prompt",cp:"Copy prompt",copied:"Copied â",
+jd:"Paste the job description",cvl:"CV language",sec:"Sector",mk:"Build prompt",cp:"Copy prompt",copied:"Copied ✓",
 hint:"Paste it into ChatGPT or Claude, then copy the reply and go to the next tab.",rep:"Paste the AI reply here",go:"Show CV",
-dx:"Export DOCX",pdf:"Export PDF (print â Save as PDF)",need:"Load both files in Setup first.",needjd:"Paste the job description.",
+dx:"Export DOCX",pdf:"Export PDF (print → Save as PDF)",need:"Load both files in Setup first.",needjd:"Paste the job description.",
 pnote:"Review the CV yourself before sending. You can edit the reply text above and press Show CV again.",chars:"Prompt size: ",aih:"AI provider (optional)",
 ainote:"If you have a free API key. The key is saved only in this browser and is sent only to the provider you pick.",
 prov:"Provider",key:"API key",model:"Model",lm:"Load available models",rk:"Remove key",
 warn:"Privacy: the prompt contains your full CV (name, phone, email, work history). On Gemini's free tier, Google's terms say it uses submitted content and responses to improve its products, and human reviewers may read it. On OpenRouter, free models are routed to providers, and some may log or train on data per their own policy. If that is not acceptable, use copy/paste into ChatGPT or Claude instead.",
-gen:"Generate CV with AI",gwait:"Generatingâ¦ (can take a minute)",gdone:"Done. The reply was placed in the CV & export tab.",
+gen:"Generate CV with AI",gwait:"Generating… (can take a minute)",gdone:"Done. The reply was placed in the CV & export tab.",
 nokey:"Pick a provider and enter the key in Setup.",kwt:"Job keyword match",kwc:"keywords found",kwm:"Missing keywords (review; only add what is true for you):",
 e429:"Free usage limit reached (requests per minute or per day). Wait a bit or try another model.",e401:"The key was rejected. Check it.",
 e400:"Request rejected, likely too long for this model. Try a model with a larger context.",etoo:"The prompt looks too big for this model (estimated tokens exceed its limit). Pick a model with a larger context. The app does not trim the engine rules.",
-enet:"Cannot reach the provider. Check your connection.",eempty:"The provider returned an empty reply.",loaded:"Models loaded: ",ref:"Refresh",bApp:"App build",bExp:"This build expects",bEng:"Engine file loaded",bPro:"Master profile loaded",bOk:"matches",bOld:"older than this build expects â re-upload",bUnknown:"version not readable",bNone:"not loaded",bFine:"The loaded files match this build.",bNeed:"A file is missing or older. Re-upload it from Setup to work on the current version.",refGo:"Reload now (bypass cache)",refClose:"Close",refNote:"Reload bypasses the browser cache. If you installed the app to your home screen, close and reopen it after the update."}};
+enet:"Cannot reach the provider. Check your connection.",eempty:"The provider returned an empty reply.",loaded:"Models loaded: ",ref:"Refresh",bApp:"App build",bExp:"This build expects",bEng:"Engine file loaded",bPro:"Master profile loaded",bOk:"matches",bOld:"older than this build expects — re-upload",bUnknown:"version not readable",bNone:"not loaded",bFine:"The loaded files match this build.",bNeed:"A file is missing or older. Re-upload it from Setup to work on the current version.",refGo:"Reload now (bypass cache)",refClose:"Close",refNote:"Reload bypasses the browser cache. If you installed the app to your home screen, close and reopen it after the update."}};
 let L=localStorage.getItem("ui")||"ar";const $=i=>document.getElementById(i);
 function ui(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
 $("ttl").textContent=t.ttl;$("langb").textContent=t.lang;$("refbtn").textContent=t.ref;$("refh").textContent=t.ref;$("refgo").textContent=t.refGo;$("refx").textContent=t.refClose;$("refnote").textContent=t.refNote;if(!$("refp").classList.contains("hide"))refreshUI();document.querySelectorAll("nav button").forEach((b,i)=>b.textContent=t.tabs[i]);
@@ -158,13 +158,13 @@ function vOf(txt){const m=/(?:\u2014|--)?\s*VERSION\s+([0-9]+(?:\.[0-9]+)*)/i.ex
 function cmpv(a,b){const A=a.split(".").map(Number),B=b.split(".").map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x<y?-1:1}return 0}
 function refreshUI(){const t=T[L],rows=[],bad=[];
 rows.push([t.bApp,BUILD,"good"]);
-rows.push([t.bExp,"engine v"+EXP.eng+" Â· profile v"+EXP.pro,""]);
+rows.push([t.bExp,"engine v"+EXP.eng+" · profile v"+EXP.pro,""]);
 for(const[k,lab]of[["eng",t.bEng],["pro",t.bPro]]){
  const raw=localStorage.getItem("cv_"+k)||"",v=vOf(raw);
  if(!raw){rows.push([lab,t.bNone,"bad"]);bad.push(lab);continue}
  if(!v){rows.push([lab,t.bUnknown,"warnx"]);bad.push(lab);continue}
- if(cmpv(v,EXP[k])<0){rows.push([lab,"v"+v+" â "+t.bOld,"warnx"]);bad.push(lab)}
- else rows.push([lab,"v"+v+" â "+t.bOk,"good"]);}
+ if(cmpv(v,EXP[k])<0){rows.push([lab,"v"+v+" — "+t.bOld,"warnx"]);bad.push(lab)}
+ else rows.push([lab,"v"+v+" — "+t.bOk,"good"]);}
 $("reflist").innerHTML=rows.map(r=>'<div class="rv"><span>'+esc(r[0])+'</span><span class="'+r[2]+'">'+esc(r[1])+'</span></div>').join("");
 const vd=$("refverdict");vd.className="verdict "+(bad.length?"no":"ok");
 vd.textContent=bad.length?t.bNeed:t.bFine;}
@@ -188,7 +188,7 @@ RUN INSTRUCTIONS (added by the app, single-pass mode):
 - BANK LOCK: no company listed in the master profile's market and keyword bank (Section 2, the entries tagged BANK ONLY) may appear as an employer, a project, a date range or a job title. Only the employers in the confirmed registry (Section 9) may appear as employment.
 - Keep every date as MM/YYYY - MM/YYYY (or MM/YYYY - Present). Never invent months for a period the profile gives as years only.
 - Do not add any keyword, certification, tool, metric or responsibility that the profile does not support. If the ad needs something the profile does not have, list it under "Cannot claim" instead of putting it in the CV.
-- Output in this order: (1) a short routing and isolation summary, (2) the final CV as plain text between the exact lines ===CV START=== and ===CV END===. Inside the markers use: first line the full name, second line the professional title on its own (one line, no dates, no contact details), third line the contact line, then section headings in ALL CAPS (or the Arabic equivalent) on their own line, bullets starting with "â¢ ", no tables, no markdown symbols, no box-drawing characters.
+- Output in this order: (1) a short routing and isolation summary, (2) the final CV as plain text between the exact lines ===CV START=== and ===CV END===. Inside the markers use: first line the full name, second line the professional title on its own (one line, no dates, no contact details), third line the contact line, then section headings in ALL CAPS (or the Arabic equivalent) on their own line, bullets starting with "• ", no tables, no markdown symbols, no box-drawing characters.
 
 ===== ENGINE =====
 ${eng}
@@ -206,11 +206,11 @@ $("mk").onclick=build;
 $("cp").onclick=async()=>{const p=$("prompt");try{await navigator.clipboard.writeText(p.value)}catch(e){p.select();document.execCommand("copy")}$("cp").textContent=T[L].copied};
 const AR=/[\u0600-\u06FF]/;let doc=[];
 function extract(s){const a=s.indexOf("===CV START==="),b=s.indexOf("===CV END===");if(a>=0)s=s.slice(a+14,b>a?b:undefined);return s}
-function parse(s){const out=[];let first=true;for(let raw of extract(s).split(/\r?\n/)){let l=raw.replace(/[âââ_]{3,}/g,"").replace(/\*\*|__|`/g,"").replace(/^#{1,6}\s*/,"").trim();if(!l)continue;
-if(/^[-*â¢Â·â]\s+/.test(l)){out.push({t:"b",x:l.replace(/^[-*â¢Â·â]\s+/,"")});continue}
+function parse(s){const out=[];let first=true;for(let raw of extract(s).split(/\r?\n/)){let l=raw.replace(/[━─═_]{3,}/g,"").replace(/\*\*|__|`/g,"").replace(/^#{1,6}\s*/,"").trim();if(!l)continue;
+if(/^[-*•·●]\s+/.test(l)){out.push({t:"b",x:l.replace(/^[-*•·●]\s+/,"")});continue}
 if(first){out.push({t:"n",x:l});first=false;continue}
 if(out.length==1&&!/[@]|\d{3,}/.test(l)&&l.length<95){out.push({t:"t",x:l});continue}
-const letters=l.replace(/[^A-Za-z]/g,"");const isH=(letters.length>2&&l==l.toUpperCase()&&!AR.test(l)&&l.length<60)||(/^[\u0600-\u06FF ]{3,30}:?$/.test(l)&&out.length>1&&l.split(" ").length<=4&&/Ø§ÙÙÙØ®Øµ|Ø§ÙØ®Ø¨Ø±Ø§Øª|Ø§ÙØ®Ø¨Ø±Ø©|Ø§ÙØªØ¹ÙÙÙ|Ø§ÙØ´ÙØ§Ø¯Ø§Øª|Ø§ÙÙÙØ§Ø±Ø§Øª|Ø§ÙÙÙØ§Ø¡Ø§Øª|Ø§ÙÙØ´Ø§Ø±ÙØ¹|Ø§ÙÙØºØ§Øª|ÙØ¹ÙÙÙØ§Øª Ø¥Ø¶Ø§ÙÙØ©|ÙØ¹ÙÙÙØ§Øª Ø¥Ø¶Ø§ÙÙÙ/.test(l));
+const letters=l.replace(/[^A-Za-z]/g,"");const isH=(letters.length>2&&l==l.toUpperCase()&&!AR.test(l)&&l.length<60)||(/^[\u0600-\u06FF ]{3,30}:?$/.test(l)&&out.length>1&&l.split(" ").length<=4&&/الملخص|الخبرات|الخبرة|التعليم|الشهادات|المهارات|الكفاءات|المشاريع|اللغات|معلومات إضافية|معلومات إضافيه/.test(l));
 out.push({t:isH?"h":"p",x:l.replace(/:$/,"")})}
 for(let i=0;i<out.length;i++){const z=out[i];
 if(z.t=="p"){if(i==2&&/@|\d{3}[\s\-]?\d{3}/.test(z.x))z.t="c";else if(/^(Earlier career|\u0645\u0633\u064a\u0631\u0629 \u0633\u0627\u0628\u0642\u0629)/i.test(z.x))z.t="sm"}}
@@ -259,7 +259,7 @@ const files=[["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standa
 ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
 ["word/styles.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${lf}" w:hAnsi="${lf}" w:cs="${cf}"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>`],
 ["word/_rels/document.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
-["word/numbering.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="â¢"/><w:lvlJc w:val="${r?'right':'left'}"/><w:pPr><w:ind w:left="360" w:hanging="260"/></w:pPr><w:rPr><w:rFonts w:ascii="${lf}" w:hAnsi="${lf}" w:cs="${r?'Noto Sans':cf}"/><w:sz w:val="${r?18:19}"/><w:szCs w:val="${r?18:19}"/></w:rPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`],
+["word/numbering.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="${r?'right':'left'}"/><w:pPr><w:ind w:left="360" w:hanging="260"/></w:pPr><w:rPr><w:rFonts w:ascii="${lf}" w:hAnsi="${lf}" w:cs="${r?'Noto Sans':cf}"/><w:sz w:val="${r?18:19}"/><w:szCs w:val="${r?18:19}"/></w:rPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`],
 ["word/document.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="${r?510:539}" w:right="${r?765:709}" w:bottom="${r?425:482}" w:left="${r?765:709}" w:header="360" w:footer="360" w:gutter="0"/>${r?"<w:bidi/>":""}</w:sectPr></w:body></w:document>`]];
 return zip(files)}
 $("dx").onclick=()=>{show();if(!doc.length)return;const a=document.createElement("a");a.href=URL.createObjectURL(docx());a.download="CV.docx";document.body.appendChild(a);a.click();a.remove()};
@@ -299,30 +299,30 @@ box.classList.remove("hide");box.innerHTML=`<b>${t.kwt}</b>: ${top.length-miss.l
 
 // ===== v3: job ad image + OCR + local ATS =====
 const IMGNOTE="[The job advertisement is the attached IMAGE. Read every line of text in it first, then treat that text as the JOB DESCRIPTION.]";
-const T2={ar:{urlb:"Ø§ÙØ±Ø£ Ø§ÙÙÙÙÙ",urlload:"Ø¨ÙÙØ±Ø§ Ø§ÙÙÙÙÙâ¦",urldone:"Ø§ÙÙØµ Ø§ØªÙØ±Ø£ ÙÙ Ø§ÙÙÙÙÙ. Ø±Ø§Ø¬Ø¹Ù.",
-urlcors:"Ø§ÙÙÙÙØ¹ Ø¯Ù ÙØ´ Ø¨ÙØ³ÙØ­ ÙÙÙØªØµÙØ­ ÙÙØ±Ø§ ØµÙØ­ØªÙ ÙÙ Ø¨Ø±ÙÙ (Ø­ÙØ§ÙØ© CORS)Ø ÙÙØ´ ÙÙÙÙØ¹ Ø£Ø³Ø­Ø¨ Ø§ÙÙØµ ÙÙÙ. Ø§ÙØªØ­ Ø§ÙÙÙÙÙ ÙØ§ÙØ³Ø® ÙØµ Ø§ÙØ¥Ø¹ÙØ§Ù ÙØ§ÙØµÙÙØ Ø£Ù Ø®Ø¯ Ø³ÙØ±ÙÙ Ø´ÙØª ÙØ§Ø±ÙØ¹ÙØ§. Ø£Ù Ø§Ø¨Ø¹ØªÙÙ Ø§ÙÙÙÙÙ ÙÙ Ø§ÙØ´Ø§Øª ÙØ£ÙØ§ Ø£ÙØ±Ø§Ù.",urlempty:"ÙÙÙØ´ ÙØµ ÙØ§Ø¶Ø­ ÙÙ Ø§ÙØµÙØ­Ø©. Ø¬Ø±ÙØ¨ ØªÙØµÙ Ø§ÙÙØµ Ø£Ù ØµÙØ±Ø©.",
-img:"ØµÙØ±Ø© Ø§ÙØ¥Ø¹ÙØ§Ù",ocrb:"Ø§ÙØ±Ø£ Ø§ÙØµÙØ±Ø© (OCR)",imgok:"ØµÙØ±Ø© ÙØ­ÙÙÙØ© â ÙØªØªØ¨Ø¹Øª ÙÙÙÙØ¯ÙÙ ÙØ¹ Ø§ÙØ·ÙØ¨",ocrwait:"Ø¨ÙÙØ±Ø§ Ø§ÙØµÙØ±Ø©â¦ Ø£ÙÙ ÙØ±Ø© Ø¨ÙØ­ÙÙÙ ÙÙÙØ§Øª Ø§ÙÙØºØ© (ÙÙÙÙ ØªØ§Ø®Ø¯ Ø¯ÙÙÙØ©)",ocrdone:"Ø§ÙÙØµ Ø§ØªÙØ±Ø£. Ø±Ø§Ø¬Ø¹Ù ÙØ¹Ø¯ÙÙ ÙÙ ÙÙÙ ØºÙØ·.",ocrempty:"ÙÙØ¯Ø±ØªØ´ Ø£ÙØ±Ø§ ÙØµ ÙÙ Ø§ÙØµÙØ±Ø©. Ø¬Ø±ÙØ¨ ØµÙØ±Ø© Ø£ÙØ¶Ø­ Ø£Ù Ø§ÙØ³Ø® Ø§ÙÙØµ Ø¨Ø¥ÙØ¯Ù.",
-ocrerr:"Ø§ÙÙØ±Ø§Ø¡Ø© Ø§ÙÙØ­ÙÙØ© ÙØ´ÙØª (ÙØ­ØªØ§Ø¬Ø© Ø¥ÙØªØ±ÙØª Ø£ÙÙ ÙØ±Ø©). Ø§ÙØ³Ø® ÙØµ Ø§ÙØ¥Ø¹ÙØ§Ù Ø¨Ø¥ÙØ¯Ù.",ocrnote:"ÙÙ Ø¹ÙØ¯Ù ÙÙØªØ§Ø­ Gemini: ØµÙØ±Ø© Ø§ÙØ¥Ø¹ÙØ§Ù Ø¨ØªØªØ¨Ø¹Øª ÙÙÙÙØ¯ÙÙ ÙØ¨Ø§Ø´Ø±Ø© ÙØ§ÙÙØ±Ø§Ø¡Ø© Ø£Ø¯Ù. Ø§ÙØ²Ø±Ø§Ø± Ø¯Ù Ø¨ÙÙØ±Ø§ÙØ§ ÙØ­ÙÙÙØ§ Ø¹ÙÙ Ø¬ÙØ§Ø²Ù.",
-score:"ØªÙØ¯ÙØ± ATS ÙØ­ÙÙ",scnote:"Ø­Ø³Ø§Ø¨ ÙØ­ÙÙ ÙÙ ÙØµ Ø§ÙØ¥Ø¹ÙØ§Ù ÙÙØµ Ø§ÙØ³ÙØ±Ø©Ø ÙØ´ ØªÙÙÙÙ Ø´Ø±ÙØ©. ØªÙØ¯ÙØ± Ø§ÙÙØ­Ø±Ù ÙÙØ³Ù Ø¨ÙØ¨ÙÙ ÙÙ Ø±Ø¯ Ø§ÙØ°ÙØ§Ø¡ Ø§ÙØ§ØµØ·ÙØ§Ø¹Ù. Ø§ÙÙØ¬ÙØ© ÙØ´ ÙØ¹ÙØ§ÙØ§ ØªØ¶ÙÙ Ø­Ø§Ø¬Ø© ÙØ´ Ø¹ÙØ¯Ù: Ø§ÙÙØ­Ø±Ù Ø¨ÙÙÙØ¹ Ø£Ù Ø´ÙØ§Ø¯Ø© Ø£Ù Ø®Ø¨Ø±Ø© ØºÙØ± ÙØ¤ÙØ¯Ø©. ÙÙ Ø§ÙØ³ÙØ±Ø© ÙØ§ÙØ¥Ø¹ÙØ§Ù Ø¨ÙØºØªÙÙ ÙØ®ØªÙÙØªÙÙØ Ø§ÙÙÙÙØ§Øª Ø¨ØªØªÙØ§Ø¨Ù Ø¨ÙØ§ÙÙØ³ ÙØµØ·ÙØ­Ø§Øª Ø¹Ø±Ø¨Ù-Ø¥ÙØ¬ÙÙØ²ÙØ ÙÙØ´ ÙØ§Ø²Ù Ø§ÙÙÙÙØ© ØªØ¨ÙÙ Ø¨ÙÙØ³ ÙØºØ© Ø§ÙØ³ÙØ±Ø©.",t1:"ÙÙÙØ§Øª Ø£Ø³Ø§Ø³ÙØ© (T1)",t2:"ÙÙÙØ§Øª ÙÙÙØ© (T2)",title:"ØªØ·Ø§Ø¨Ù Ø§ÙØ¹ÙÙØ§Ù",exp:"Ø³ÙÙÙ Ø§ÙØ®Ø¨Ø±Ø©",cert:"Ø§ÙØ´ÙØ§Ø¯Ø§Øª",gaps:"Ø§ÙÙØ¬ÙØ§Øª",
-missT1:"ÙÙÙØ§Øª Ø£Ø³Ø§Ø³ÙØ© ÙØ§ÙØµØ©",missT2:"ÙÙÙØ§Øª ÙÙÙØ© ÙØ§ÙØµØ©",missCert:"Ø´ÙØ§Ø¯Ø§Øª ÙØ·ÙÙØ¨Ø© ÙØ´ ÙÙØ¬ÙØ¯Ø©",missReq:"ÙØªØ·ÙØ¨Ø§Øª ÙØ´ ÙØºØ·Ø§Ø©",noscore:"Ø§ÙØªØ¨ Ø§ÙØ³ÙØ±Ø© Ø§ÙØ£ÙÙ (Ø£Ù ÙÙÙØ¯ÙØ§) Ø¹Ø´Ø§Ù ÙØ·ÙØ¹ Ø§ÙØ³ÙÙØ±.",req:"ÙØ·ÙÙØ¨",actual:"Ø¹ÙØ¯Ù"},
-en:{urlb:"Read the link",urlload:"Reading the linkâ¦",urldone:"Text pulled from the link. Review it.",
+const T2={ar:{urlb:"اقرأ اللينك",urlload:"بيقرا اللينك…",urldone:"النص اتقرأ من اللينك. راجعه.",
+urlcors:"الموقع ده مش بيسمح للمتصفح يقرا صفحته من برّه (حماية CORS)، فمش هينفع أسحب النص منه. افتح اللينك وانسخ نص الإعلان والصقه، أو خد سكرين شوت وارفعها. أو ابعتلي اللينك في الشات وأنا أقراه.",urlempty:"مفيش نص واضح في الصفحة. جرّب تلصق النص أو صورة.",
+img:"صورة الإعلان",ocrb:"اقرأ الصورة (OCR)",imgok:"صورة محمّلة — هتتبعت للموديل مع الطلب",ocrwait:"بيقرا الصورة… أول مرة بيحمّل ملفات اللغة (ممكن تاخد دقيقة)",ocrdone:"النص اتقرأ. راجعه وعدّل لو فيه غلط.",ocrempty:"مقدرتش أقرا نص من الصورة. جرّب صورة أوضح أو انسخ النص بإيدك.",
+ocrerr:"القراءة المحلية فشلت (محتاجة إنترنت أول مرة). انسخ نص الإعلان بإيدك.",ocrnote:"لو عندك مفتاح Gemini: صورة الإعلان بتتبعت للموديل مباشرة والقراءة أدق. الزرار ده بيقراها محليًا على جهازك.",
+score:"تقدير ATS محلي",scnote:"حساب محلي من نص الإعلان ونص السيرة، مش تقييم شركة. تقدير المحرك نفسه بيبقى في رد الذكاء الاصطناعي. الفجوة مش معناها تضيف حاجة مش عندك: المحرك بيمنع أي شهادة أو خبرة غير مؤكدة. لو السيرة والإعلان بلغتين مختلفتين، الكلمات بتتقابل بقاموس مصطلحات عربي-إنجليزي، فمش لازم الكلمة تبقى بنفس لغة السيرة.",t1:"كلمات أساسية (T1)",t2:"كلمات مهمة (T2)",title:"تطابق العنوان",exp:"سنين الخبرة",cert:"الشهادات",gaps:"الفجوات",
+missT1:"كلمات أساسية ناقصة",missT2:"كلمات مهمة ناقصة",missCert:"شهادات مطلوبة مش موجودة",missReq:"متطلبات مش مغطاة",noscore:"اكتب السيرة الأول (أو ولّدها) عشان يطلع السكور.",req:"مطلوب",actual:"عندك"},
+en:{urlb:"Read the link",urlload:"Reading the link…",urldone:"Text pulled from the link. Review it.",
 urlcors:"That site does not allow a browser page to read it from another domain (CORS), so I cannot pull the text. Open the link, copy the ad text and paste it, or take a screenshot and upload it. You can also send me the link in chat and I will read it.",urlempty:"No clear text found on that page. Try pasting the text or a screenshot.",
-img:"Job ad image",ocrb:"Read the image (OCR)",imgok:"Image loaded - it will be sent with the prompt",ocrwait:"Reading the imageâ¦ first run downloads language files (can take a minute)",ocrdone:"Text extracted. Review and fix any OCR errors.",ocrempty:"No text found in the image. Try a clearer photo or type the text.",
+img:"Job ad image",ocrb:"Read the image (OCR)",imgok:"Image loaded - it will be sent with the prompt",ocrwait:"Reading the image… first run downloads language files (can take a minute)",ocrdone:"Text extracted. Review and fix any OCR errors.",ocrempty:"No text found in the image. Try a clearer photo or type the text.",
 ocrerr:"Local reading failed (needs internet the first time). Type the ad text instead.",ocrnote:"With a Gemini key the image goes straight to the model, which reads it better. This button reads it locally on your device.",
 score:"Local ATS estimate",scnote:"Computed locally from the job ad text and the CV text, not by the employer. The engine's own estimate is in the AI reply. A gap is not a reason to add something you do not have: the engine forbids unconfirmed certifications or experience. When the CV and the ad are in different languages, keywords are matched through an Arabic-English glossary, so a word does not need to appear in the CV's language.",t1:"Critical keywords (T1)",t2:"Strong keywords (T2)",title:"Title match",exp:"Years of experience",cert:"Certifications",gaps:"Gaps",
 missT1:"Missing critical keywords",missT2:"Missing strong keywords",missCert:"Required certifications missing",missReq:"Requirements not covered",noscore:"Add the CV first (or generate it) to see the score.",req:"required",actual:"you have"}};
-const T3={ar:{sc2:"ØªØºØ·ÙØ© Ø§ÙØ¥Ø¹ÙØ§Ù (ØªÙØ¯ÙØ± Ø§ÙÙØ­Ø±Ù)",s_t1:"ÙÙÙØ§Øª Ø£Ø³Ø§Ø³ÙØ©",s_t2:"ÙÙÙØ§Øª ÙÙÙØ©",s_req:"Ø¨ÙÙØ¯ Ø§ÙÙØªØ·ÙØ¨Ø§Øª",s_par:"ÙØ§Ø¨ÙÙØ© Ø§ÙÙØ±Ø§Ø¡Ø©",ceil:"Ø£ÙØµÙ Ø±ÙÙ ÙÙÙÙ ÙÙ ØµÙØºØª ÙÙ ÙÙÙØ© ÙØ³ÙÙØ¯Ø©",
-st:{C:"ÙÙØ¬ÙØ¯Ø©",L:"ØªÙØ¯Ø± ØªØ¶ÙÙÙØ§",N:"ÙØ´ ÙØ³ÙÙØ¯Ø©"},st_legend:"ÙÙØ¬ÙØ¯Ø© = ÙÙ Ø§ÙØ³ÙØ±Ø© Â· ØªÙØ¯Ø± ØªØ¶ÙÙÙØ§ = ÙÙØ¬ÙØ¯Ø© ÙÙ Ø§ÙØ¨Ø±ÙÙØ§ÙÙ ÙÙØ§ÙØµØ© Ø§ÙØµÙØ§ØºØ© Ø¨Ø³ Â· ÙØ´ ÙØ³ÙÙØ¯Ø© = ÙÙÙØ´ Ø¯ÙÙÙ Ø¹ÙÙÙØ§Ø ÙØ§ ØªØªØ¶Ø§ÙØ´",
-none:"ÙÙÙØ´",gate_ok:"ÙÙÙ 90% ÙÙÙ ÙÙÙØ© Ø¯Ø§Ø®ÙØ© ÙÙÙØ§ Ø³ÙØ¯ ÙÙ Ø§ÙØ¨Ø±ÙÙØ§ÙÙ. Ø§ÙØªØµØ¯ÙØ± Ø¢ÙÙ.",
-gate_close:"ØªØ­Øª 90% ÙÙÙÙ {n} ÙÙØ·Ø© ÙÙÙÙ ØªØªÙÙÙ Ø¨Ø¥Ø¹Ø§Ø¯Ø© ØµÙØ§ØºØ© Ø¨Ø³. Ø¹Ø¯ÙÙ Ø§ÙØ¨ÙÙÙØª Ø§ÙÙÙ ÙÙÙ Ø§ÙÙÙÙØ© Ø§ÙÙØ³ÙÙØ¯Ø© (ØªÙØ¯Ø± ØªØ¶ÙÙÙØ§) ÙØ£Ø¹Ø¯ Ø§ÙØ¹Ø±Ø¶.",
-gate_close2:"Ø§ÙÙØ§Ø¹Ø¯Ø©: Ø§ÙÙÙÙØ© ØªØ¯Ø®Ù Ø¨Ø³ ÙÙ Ø§ÙØ¨Ø±ÙÙØ§ÙÙ Ø¨ÙØ³ÙØ¯ÙØ§. ÙÙÙÙØ¹ ØªØ®ØªØ±Ø¹ Ø±ÙÙ Ø£Ù Ø´ÙØ§Ø¯Ø© Ø£Ù ÙØ³Ø¤ÙÙÙØ© Ø¹Ø´Ø§Ù Ø§ÙØ±ÙÙ ÙØ¹ÙÙ.",
-gate_stop:"90% ÙØ´ ÙÙÙÙØ© ÙÙ Ø§ÙØ¨Ø±ÙÙØ§ÙÙ Ø§ÙØ­Ø§ÙÙ ØºÙØ± Ø¨Ø§Ø¯Ø¹Ø§Ø¡ ÙØ´ ÙØ³ÙÙØ¯. Ø§ÙÙØ¬ÙØ© {n} ÙÙØ·Ø©Ø ÙÙØ´ ÙØªØªÙÙÙ Ø¨Ø§ÙØµÙØ§ØºØ©.",
-gate_stop2:"Ø§ÙÙÙ ÙØ§Ø¶Ù ÙØ´ ÙØ³ÙÙØ¯ ÙÙ Ø§ÙØ¨Ø±ÙÙØ§ÙÙ: ÙÙ Ø¹ÙØ¯Ù Ø§ÙØ­Ø§Ø¬Ø© Ø¯Ù ÙØ¹ÙØ§ÙØ Ø¶ÙÙÙØ§ ÙÙ Ø§ÙÙØ§Ø³ØªØ± Ø¨Ø±ÙÙØ§ÙÙ Ø§ÙØ£ÙÙ (ÙØ³Ø®Ø© Ø¬Ø¯ÙØ¯Ø©) ÙØ¨Ø¹Ø¯ÙÙ Ø£Ø¹Ø¯ Ø§ÙØªÙÙÙÙ. Ø§ÙØªØ·Ø¨ÙÙ ÙØ´ ÙÙØ¶ÙÙÙØ§ Ø¨Ø¯Ø§ÙÙ.",
-bank_ok:"Ø¨ÙÙ Ø§ÙØ´Ø±ÙØ§Øª ÙÙÙÙÙ: ÙÙÙØ´ Ø´Ø±ÙØ© ÙÙ Ø§ÙØ¨ÙÙ Ø¸ÙØ±Øª ÙÙ Ø§ÙØ³ÙØ±Ø© ÙØµØ§Ø­Ø¨ Ø¹ÙÙ.",
-bank_bad:"ØªØ­Ø°ÙØ±: Ø´Ø±ÙØ© ÙÙ Ø¨ÙÙ Ø§ÙÙÙÙØ§Øª Ø¸ÙØ±Øª ÙÙ Ø§ÙØ³ÙØ±Ø©. Ø§ÙØ¨ÙÙ ÙØµØ¯Ø± ØµÙØ§ØºØ© ÙØ´ ØµØ§Ø­Ø¨ Ø¹ÙÙØ Ø´ÙÙÙØ§.",
-l_h:"Ø®Ø·Ø§Ø¨ ØªØºØ·ÙØ© ÙÙØ®ÙÙØ¬",l_note:"Ø§ÙØ®Ø·Ø§Ø¨ Ø¨ÙØªØ¨ÙÙ ÙÙ ÙÙØ³ Ø§ÙÙØ§Ø³ØªØ± Ø¨Ø±ÙÙØ§ÙÙ ÙØ¹ Ø§ÙØ¥Ø¹ÙØ§Ù. Ø§ÙÙÙÙ ÙØ§ÙØ¥ÙØ§ÙØ© ÙÙ Ø§ÙØ®Ø·Ø§Ø¨Ø ÙØ´ ÙÙ Ø§ÙØ³ÙØ±Ø©.",l_lang:"ÙØºØ© Ø§ÙØ®Ø·Ø§Ø¨",l_city:"Ø§ÙÙØ¯ÙÙØ©",l_comp:"Ø§ÙØ´Ø±ÙØ© (Ø§Ø®ØªÙØ§Ø±Ù)",l_rel:"ÙÙØ§ÙÙ Ø¹Ù Ø§ÙÙÙÙ/Ø§ÙØ¥ÙØ§ÙØ©/Ø§ÙØ±Ø®ØµØ© (Ø§ØªÙØªØ¨ Ø¨Ø¥ÙØ¯Ù)",lbuild:"Ø¬ÙÙØ² Ø·ÙØ¨ Ø§ÙØ®Ø·Ø§Ø¨",l_rep:"Ø§ÙØµÙ Ø±Ø¯ Ø§ÙØ°ÙØ§Ø¡ Ø§ÙØ§ØµØ·ÙØ§Ø¹Ù ÙÙØ§",ldx:"ØªØµØ¯ÙØ± Ø§ÙØ®Ø·Ø§Ø¨ DOCX",lcp:"ÙØ³Ø® Ø§ÙØ·ÙØ¨",lempty:"Ø§ÙØªØ¨ Ø§ÙØ®Ø·Ø§Ø¨ Ø£Ù Ø§ÙØµÙÙ Ø§ÙØ£ÙÙ.",lnodata:"ÙØ­ØªØ§Ø¬ Ø§ÙØ¥Ø¹ÙØ§Ù ÙØ§ÙØ³ÙØ±Ø© Ø§ÙØ£ÙÙ."},
+const T3={ar:{sc2:"تغطية الإعلان (تقدير المحرك)",s_t1:"كلمات أساسية",s_t2:"كلمات مهمة",s_req:"بنود المتطلبات",s_par:"قابلية القراءة",ceil:"أقصى رقم ممكن لو صيغت كل كلمة مسنودة",
+st:{C:"موجودة",L:"تقدر تضيفها",N:"مش مسنودة"},st_legend:"موجودة = في السيرة · تقدر تضيفها = موجودة في البروفايل وناقصة الصياغة بس · مش مسنودة = مفيش دليل عليها، ما تتضافش",
+none:"مفيش",gate_ok:"فوق 90% وكل كلمة داخلة ليها سند في البروفايل. التصدير آمن.",
+gate_close:"تحت 90% وفيه {n} نقطة ممكن تتقفل بإعادة صياغة بس. عدّل البوليت اللي فيه الكلمة المسنودة (تقدر تضيفها) وأعد العرض.",
+gate_close2:"القاعدة: الكلمة تدخل بس لو البروفايل بيسندها. ممنوع تخترع رقم أو شهادة أو مسؤولية عشان الرقم يعلى.",
+gate_stop:"90% مش ممكنة من البروفايل الحالي غير بادعاء مش مسنود. الفجوة {n} نقطة، ومش هتتقفل بالصياغة.",
+gate_stop2:"اللي فاضل مش مسنود في البروفايل: لو عندك الحاجة دي فعلاً، ضيفها في الماستر بروفايل الأول (نسخة جديدة) وبعدين أعد التقييم. التطبيق مش هيضيفها بدالك.",
+bank_ok:"بنك الشركات مقفول: مفيش شركة من البنك ظهرت في السيرة كصاحب عمل.",
+bank_bad:"تحذير: شركة من بنك الكلمات ظهرت في السيرة. البنك مصدر صياغة مش صاحب عمل، شيلها.",
+l_h:"خطاب تغطية للخليج",l_note:"الخطاب بيتبني من نفس الماستر بروفايل مع الإعلان. النقل والإقامة في الخطاب، مش في السيرة.",l_lang:"لغة الخطاب",l_city:"المدينة",l_comp:"الشركة (اختياري)",l_rel:"كلامك عن النقل/الإقامة/الرخصة (اتكتب بإيدك)",lbuild:"جهّز طلب الخطاب",l_rep:"الصق رد الذكاء الاصطناعي هنا",ldx:"تصدير الخطاب DOCX",lcp:"نسخ الطلب",lempty:"اكتب الخطاب أو الصقه الأول.",lnodata:"محتاج الإعلان والسيرة الأول."},
 en:{sc2:"Job ad coverage (engine estimate)",s_t1:"Critical keywords",s_t2:"Strong keywords",s_req:"Requirement bullets",s_par:"Parseability",ceil:"Ceiling if every supported word is re-worded",
-st:{C:"covered",L:"closable",N:"cannot claim"},st_legend:"covered = in the CV Â· closable = in the master profile, only the wording is missing Â· cannot claim = no evidence, do not add",
+st:{C:"covered",L:"closable",N:"cannot claim"},st_legend:"covered = in the CV · closable = in the master profile, only the wording is missing · cannot claim = no evidence, do not add",
 none:"none",gate_ok:"Above 90% and every keyword in it is supported by the profile. Export is safe.",
 gate_close:"Below 90%, and {n} points can be closed by rewording only. Reword the bullet that carries the closable word and show the CV again.",
 gate_close2:"Rule: a keyword enters only if the profile supports it. Never invent a number, a certification or a responsibility to raise the number.",
@@ -369,14 +369,14 @@ catch(e){$("imgst").textContent=t.ocrerr}$("ocrb").disabled=false};
 
 // ===== v3.1 honest ATS coverage: T1 40 / T2 25 / requirements 25 / parseability 10 =====
 const STOPF=new Set("a an the and or of to in on for with within across all any as at be been being by can from has have having he her his if into is it its may must not our over shall should so that their them they this those through under up was were what when where which who will you your we are also more most such other than then there here about after before during between per while both each few many some no nor own same too very just don now".split(" "));
-const ARSTOP=new Set("ÙÙ ÙÙ Ø¹ÙÙ Ø¹Ù Ø§ÙÙ ÙØ¹ ÙØ°Ø§ ÙØ°Ù Ø°ÙÙ Ø§ÙØªÙ Ø§ÙØ°Ù Ø§ÙØ°ÙÙ ÙØ§ ÙØ§ Ø§Ù Ø§Ù Ø«Ù ÙØ¯ ÙØ§Ù ÙØ§ÙØª ÙÙÙÙ ØªÙÙÙ ÙÙ ÙÙ ÙÙ ÙÙ Ø¨Ø¹Ø¶ ØºÙØ± Ø¨ÙÙ Ø¹ÙØ¯ ÙØ¯Ù Ø­ØªÙ ÙÙØ§ ÙÙÙ ÙØ§ Ø§Ù Ø£Ù ÙØ­Ù Ø§ÙØª Ø§ÙØªÙ Ø§ÙØªÙ".split(" "));
-function nz(s){return(s||"").toLowerCase().replace(/[\u064B-\u0652\u0670]/g,"").replace(/[Ø£Ø¥Ø¢Ù±]/g,"Ø§").replace(/Ù/g,"Ù").replace(/Ø©/g,"Ù").replace(/[^\p{L}\p{N}+#.:\/\- ]/gu," ").replace(/\s+/g," ").trim()}
+const ARSTOP=new Set("في من على عن الى مع هذا هذه ذلك التي الذي الذين ما لا ان او ثم قد كان كانت يكون تكون هو هي هم كل بعض غير بين عند لدى حتى كما لكن يا اي أي نحن انت انتم انتي".split(" "));
+function nz(s){return(s||"").toLowerCase().replace(/[\u064B-\u0652\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\p{L}\p{N}+#.:\/\- ]/gu," ").replace(/\s+/g," ").trim()}
 const STDRE=/(?:ISO|BS|EN|ASTM|ACI|ECP|OSHA|NFPA|IEC|AWS)\s?[A-Z]?\d{1,5}(?::\d{4})?|\b(?:NCR|CAPA|SPC|FMEA|HACCP|GMP)\b/gi;
 const COREW=["quality control","quality management","quality system","quality systems","testing protocols","testing protocol","laboratory","laboratory operations","compliance","specification","specifications","audit","audits","corrective action","continuous improvement","trend","trends","procedure","procedures","raw materials","raw material","in-process","finished goods","chemistry","chemical engineering","bachelor","leadership","analytical","inspection","standards","documentation","reports","teams","manufacturing","construction"];
 const SYN={laboratory:["lab","labs","laboratories"],audit:["audits","auditing","audited","auditor"],compliance:["comply","compliant"],inspection:["inspect","inspected","inspections","inspecting"],testing:["test","tests","tested"],supervise:["supervised","supervising","supervision","supervisor"],manage:["managed","managing","management","manager"],improvement:["improve","improved","improvements","improving"],analysis:["analyze","analyzed","analyse","analyzing","analyses","analytical"],leadership:["lead","leading","led","leader","leads"],certification:["certifications","certified","certificate"],specification:["specifications","specs"],trend:["trends"],process:["processes","processing"],material:["materials"],coordinate:["coordinated","coordinating","coordination"],establish:["established","establishing"],maintain:["maintaining","maintained","maintains"],implement:["implemented","implementing","implementation"],ensure:["ensuring","ensured","ensures"],quality:["qc","qa"],chemistry:["chemical","chemist"],bachelor:["b.sc","bsc","degree"],degree:["b.sc","bsc","bachelor"],finished:["finished product","finished goods"],goods:["product","products"],protocols:["procedures","protocol"],procedures:["protocols","protocol"],teams:["team","technicians","staff"],organization:["organisational","organizational","plant","company"]};
 function variants(w){const o=new Set([w]);for(const b in SYN){if(w===b||SYN[b].indexOf(w)>-1){o.add(b);SYN[b].forEach(a=>o.add(a))}}
  let s=w;for(const suf of["ing","ings","ment","ance","ence","ies","es","s","ed","ers","er","ion","ions"]){if(s.endsWith(suf)&&s.length-suf.length>=4){s=s.slice(0,-suf.length);o.add(s);o.add(s+"e");break}}return [...o]}
-const BI=[["quality", "Ø¬ÙØ¯Ø©"], ["control", "Ø±ÙØ§Ø¨Ø©", "ØªØ­ÙÙ", "Ø¶Ø¨Ø·"], ["management", "Ø¥Ø¯Ø§Ø±Ø©"], ["manager", "ÙØ¯ÙØ±"], ["supervisor", "ÙØ´Ø±Ù"], ["specialist", "Ø£Ø®ØµØ§Ø¦Ù"], ["engineer", "ÙÙÙØ¯Ø³"], ["technician", "ÙÙÙ", "ÙÙÙÙÙ"], ["system", "ÙØ¸Ø§Ù", "Ø£ÙØ¸ÙØ©"], ["laboratory", "ÙØ¹ÙÙ", "ÙØ®ØªØ¨Ø±", "ÙØ¹Ø§ÙÙ", "ÙØ®ØªØ¨Ø±Ø§Øª"], ["lab", "ÙØ¹ÙÙ", "ÙØ®ØªØ¨Ø±"], ["testing", "Ø§Ø®ØªØ¨Ø§Ø±", "Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª", "ÙØ­Øµ"], ["test", "Ø§Ø®ØªØ¨Ø§Ø±", "ÙØ­Øµ"], ["inspection", "ÙØ­Øµ", "ØªÙØªÙØ´", "ÙØ¹Ø§ÙÙØ©"], ["inspector", "ÙÙØªØ´"], ["compliance", "ÙØ·Ø§Ø¨ÙØ©", "Ø§ÙØªØ²Ø§Ù", "Ø§ÙØªØ«Ø§Ù"], ["specification", "ÙÙØ§ØµÙØ§Øª", "ÙÙØ§ØµÙØ©"], ["audit", "ÙØ±Ø§Ø¬Ø¹Ø©", "ØªØ¯ÙÙÙ", "ÙØ±Ø§Ø¬Ø¹Ø§Øª"], ["corrective action", "ØªØµØ­ÙØ­ÙØ©", "ØªØµØ­ÙØ­Ù"], ["continuous improvement", "Ø§ÙØªØ­Ø³ÙÙ Ø§ÙÙØ³ØªÙØ±", "ØªØ­Ø³ÙÙ ÙØ³ØªÙØ±"], ["raw materials", "ÙÙØ§Ø¯ Ø®Ø§Ù", "Ø§ÙØ®Ø§Ù"], ["in-process", "ØªØ­Øª Ø§ÙØªØµÙÙØ¹", "Ø£Ø«ÙØ§Ø¡ Ø§ÙØªØµÙÙØ¹"], ["finished goods", "ÙÙØ§Ø¦Ù", "ÙÙØ§Ø¦ÙØ©"], ["chemistry", "ÙÙÙÙØ§Ø¡"], ["chemical", "ÙÙÙÙØ§Ø¦Ù", "ÙÙÙØ§ÙÙØ§Øª", "ÙÙÙÙØ§Ø¦ÙØ©"], ["bachelor", "Ø¨ÙØ§ÙÙØ±ÙÙØ³"], ["leadership", "ÙÙØ§Ø¯Ø©", "ÙÙÙØ¯"], ["analytical", "ØªØ­ÙÙÙÙ", "ØªØ­ÙÙÙ"], ["standards", "ÙØ¹Ø§ÙÙØ±", "Ø£ÙÙØ§Ø¯"], ["documentation", "ØªÙØ«ÙÙ", "ÙØ³ØªÙØ¯Ø§Øª", "ÙØ«Ø§Ø¦Ù"], ["reports", "ØªÙØ§Ø±ÙØ±", "ØªÙØ±ÙØ±"], ["reporting", "ØªÙØ§Ø±ÙØ±", "Ø¥Ø¹Ø¯Ø§Ø¯ Ø§ÙØªÙØ§Ø±ÙØ±"], ["teams", "ÙØ±Ù", "ÙØ±ÙÙ"], ["manufacturing", "ØªØµÙÙØ¹", "Ø¥ÙØªØ§Ø¬"], ["construction", "Ø¥ÙØ´Ø§Ø¡Ø§Øª", "ÙÙØ§ÙÙØ§Øª", "Ø¨ÙØ§Ø¡"], ["establish", "ØªØ£Ø³ÙØ³"], ["maintain", "Ø§ÙØ­ÙØ§Ø¸", "ÙØ­Ø§ÙØ¸", "Ø§Ø³ØªÙØ±Ø§Ø±ÙØ©", "ØµÙØ§ÙØ©"], ["ensure", "ÙØ¶ÙÙ", "ØªØ£ÙÙØ¯"], ["related", "ÙØªØ¹ÙÙ", "Ø°Ø§Øª ØµÙØ©", "Ø§ÙÙØ±ØªØ¨Ø·Ø©"], ["understanding", "ÙÙÙ", "Ø¥ÙÙØ§Ù", "Ø¯Ø±Ø§ÙØ©"], ["excellent", "ÙÙØªØ§Ø²", "ÙØªÙÙØ²"], ["strong", "ÙÙÙ", "ÙÙÙØ©"], ["programs", "Ø¨Ø±Ø§ÙØ¬", "Ø¨Ø±ÙØ§ÙØ¬"], ["discipline", "Ø§ÙØ¶Ø¨Ø§Ø·", "ØªØ®ØµØµ"], ["multinational", "ÙØªØ¹Ø¯Ø¯Ø© Ø§ÙØ¬ÙØ³ÙØ§Øª", "Ø¹Ø§ÙÙÙØ©", "Ø¯ÙÙÙØ©"], ["suppliers", "ÙÙØ±Ø¯ÙÙ", "Ø§ÙÙÙØ±Ø¯ÙÙ"], ["customers", "Ø¹ÙÙØ§Ø¡", "Ø§ÙØ¹ÙÙØ§Ø¡"], ["complaints", "Ø´ÙØ§ÙÙ", "Ø§ÙØ´ÙØ§ÙÙ"], ["training", "ØªØ¯Ø±ÙØ¨", "ØªØ¯Ø±ÙØ¨ÙØ©"], ["calibration", "ÙØ¹Ø§ÙØ±Ø©"], ["instruments", "Ø£Ø¬ÙØ²Ø©", "Ø£Ø¬ÙØ²Ø© Ø§ÙÙÙØ§Ø³"], ["statistical", "Ø¥Ø­ØµØ§Ø¦Ù", "Ø¥Ø­ØµØ§Ø¦ÙØ©", "Ø¥Ø­ØµØ§Ø¡"], ["concrete", "Ø®Ø±Ø³Ø§ÙØ©"], ["cement", "Ø£Ø³ÙÙØª"], ["aggregates", "Ø±ÙØ§Ù"], ["admixtures", "Ø¥Ø¶Ø§ÙØ§Øª"], ["mix design", "ØªØµÙÙÙ Ø§ÙØ®ÙØ·Ø§Øª", "Ø®ÙØ·Ø§Øª"], ["slump", "ÙØ¨ÙØ·"], ["compressive strength", "ÙÙØ§ÙÙØ© Ø§ÙØ¶ØºØ·", "Ø§Ø¬ÙØ§Ø¯ Ø§ÙØ¶ØºØ·"], ["waterproofing", "Ø¹Ø²Ù"], ["repair", "Ø¥ØµÙØ§Ø­", "ØªØ±ÙÙÙ"], ["flooring", "Ø£Ø±Ø¶ÙØ§Øª"], ["formulation", "ØªØ±ÙÙØ¨", "ØµÙØ§ØºØ©", "ØªØ±ÙÙØ¨Ø§Øª"], ["production", "Ø¥ÙØªØ§Ø¬"], ["safety", "Ø³ÙØ§ÙØ©"], ["monitoring", "ÙØªØ§Ø¨Ø¹Ø©", "Ø±ØµØ¯"], ["implementation", "ØªÙÙÙØ°", "ØªØ·Ø¨ÙÙ"], ["coordination", "ØªÙØ³ÙÙ"], ["procedures", "Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª", "Ø¥Ø¬Ø±Ø§Ø¡"], ["protocols", "Ø¨Ø±ÙØªÙÙÙÙØ§Øª", "Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª"], ["non-conformance", "Ø¹Ø¯Ù ÙØ·Ø§Ø¨ÙØ©"], ["root cause", "Ø§ÙØ³Ø¨Ø¨ Ø§ÙØ¬Ø°Ø±Ù", "Ø§ÙØ£Ø³Ø¨Ø§Ø¨ Ø§ÙØ¬Ø°Ø±ÙØ©"], ["defects", "Ø¹ÙÙØ¨", "Ø¹ÙØ¨"], ["rejected", "ÙØ±ÙÙØ¶Ø©", "ÙØ±ÙÙØ¶"], ["waste", "ÙØ¯Ø±", "ÙØ§ÙØ¯"], ["cost reduction", "ØªÙÙÙÙ Ø§ÙØªÙÙÙØ©", "Ø®ÙØ¶ Ø§ÙØªÙÙÙØ©", "ØªÙÙÙÙ Ø§ÙØªÙØ§ÙÙÙ"], ["key performance indicators", "ÙØ¤Ø´Ø±Ø§Øª Ø§ÙØ£Ø¯Ø§Ø¡"], ["degree", "Ø¨ÙØ§ÙÙØ±ÙÙØ³", "Ø´ÙØ§Ø¯Ø©"], ["university", "Ø¬Ø§ÙØ¹Ø©"], ["experience", "Ø®Ø¨Ø±Ø©", "Ø§ÙØ®Ø¨Ø±Ø©"], ["plant", "ÙØµÙØ¹", "ÙØ­Ø·Ø©"], ["operations", "Ø¹ÙÙÙØ§Øª", "ØªØ´ØºÙÙ"], ["supply", "ØªÙØ±ÙØ¯", "Ø¥ÙØ¯Ø§Ø¯"], ["procurement", "ÙØ´ØªØ±ÙØ§Øª"], ["customer satisfaction", "Ø±Ø¶Ø§ Ø§ÙØ¹ÙÙØ§Ø¡"], ["communication", "ØªÙØ§ØµÙ", "Ø§ØªØµØ§Ù"], ["problem solving", "Ø­Ù Ø§ÙÙØ´ÙÙØ§Øª", "Ø­Ù Ø§ÙÙØ´Ø§ÙÙ"], ["attention to detail", "Ø§ÙØ§ÙØªÙØ§Ù Ø¨Ø§ÙØªÙØ§ØµÙÙ", "Ø¯ÙØ©"], ["proactive", "Ø§Ø³ØªØ¨Ø§ÙÙ", "ÙØ¨Ø§Ø¯Ø±"], ["flexible", "ÙØ±Ù", "ÙØ±ÙÙØ©"], ["pharma", "Ø£Ø¯ÙÙØ©", "Ø¯ÙØ§Ø¦ÙØ©", "ØµÙØ¯ÙÙØ©"], ["plastic", "Ø¨ÙØ§Ø³ØªÙÙ", "ÙØ¯Ø§Ø¦Ù"], ["extrusion", "Ø¨Ø«Ù"], ["injection", "Ø­ÙÙ"], ["batch", "Ø¯ÙØ¹Ø©", "ØªØ´ØºÙÙÙØ©"], ["trial mix", "Ø®ÙØ·Ø© ØªØ¬Ø±ÙØ¨ÙØ©", "Ø®ÙØ·Ø§Øª ØªØ¬Ø±ÙØ¨ÙØ©"], ["approved", "ÙØ¹ØªÙØ¯", "ÙØ¹ØªÙØ¯Ø©"], ["contractor", "ÙÙØ§ÙÙ"], ["consultant", "Ø§Ø³ØªØ´Ø§Ø±Ù"], ["project", "ÙØ´Ø±ÙØ¹", "ÙØ´Ø±ÙØ¹Ø§Øª"], ["site", "ÙÙÙØ¹"], ["quality assurance", "Ø¶ÙØ§Ù Ø§ÙØ¬ÙØ¯Ø©"], ["sample", "Ø¹ÙÙØ©", "Ø¹ÙÙØ§Øª"], ["sampling", "Ø£Ø®Ø° Ø§ÙØ¹ÙÙØ§Øª", "Ø³Ø­Ø¨ Ø§ÙØ¹ÙÙØ§Øª"], ["results", "ÙØªØ§Ø¦Ø¬", "ÙØªÙØ¬Ø©"], ["accuracy", "Ø¯ÙØ©"], ["preventive", "ÙÙØ§Ø¦ÙØ©"], ["internal audit", "ÙØ±Ø§Ø¬Ø¹Ø© Ø¯Ø§Ø®ÙÙØ©", "ÙØ±Ø§Ø¬Ø¹Ø§Øª Ø¯Ø§Ø®ÙÙØ©"], ["risk", "ÙØ®Ø§Ø·Ø±", "Ø®Ø·Ø±"], ["process", "Ø¹ÙÙÙØ©", "Ø¹ÙÙÙØ§Øª"], ["product", "ÙÙØªØ¬", "ÙÙØªØ¬Ø§Øª"], ["materials", "ÙÙØ§Ø¯"], ["warehouse", "ÙØ®Ø²Ù", "ÙØ³ØªÙØ¯Ø¹"], ["storage", "ØªØ®Ø²ÙÙ"], ["receiving", "Ø§Ø³ØªÙØ§Ù"], ["vendor", "ÙÙØ±Ø¯"], ["budget", "ÙÙØ²Ø§ÙÙØ©"], ["analysis", "ØªØ­ÙÙÙ"], ["trend", "Ø§ØªØ¬Ø§ÙØ§Øª", "Ø§ØªØ¬Ø§Ù"], ["data", "Ø¨ÙØ§ÙØ§Øª"], ["English", "Ø§ÙØ¥ÙØ¬ÙÙØ²ÙØ©", "Ø§ÙØ§ÙØ¬ÙÙØ²ÙØ©"], ["Arabic", "Ø§ÙØ¹Ø±Ø¨ÙØ©"], ["national", "ÙØ·ÙÙØ©", "ÙÙÙÙØ©"], ["Egypt", "ÙØµØ±"], ["Cairo", "Ø§ÙÙØ§ÙØ±Ø©"], ["corrective", "ØªØµØ­ÙØ­ÙØ©", "ØªØµØ­ÙØ­Ù", "ØªØµØ­ÙØ­"], ["action", "Ø¥Ø¬Ø±Ø§Ø¡", "Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª"], ["continuous", "ÙØ³ØªÙØ±", "Ø§ÙÙØ³ØªÙØ±", "ÙØ³ØªÙØ±Ø©"], ["improvement", "ØªØ­Ø³ÙÙ", "Ø§ÙØªØ­Ø³ÙÙ"], ["raw", "Ø®Ø§Ù", "Ø§ÙØ®Ø§Ù"], ["finished", "ÙÙØ§Ø¦Ù", "Ø§ÙÙÙØ§Ø¦Ù"], ["goods", "ÙÙØªØ¬Ø§Øª", "Ø¨Ø¶Ø§Ø¦Ø¹", "Ø§ÙÙÙØªØ¬"], ["engineering", "ÙÙØ¯Ø³Ø©"], ["activities", "Ø£ÙØ´Ø·Ø©", "Ø§ÙØ£ÙØ´Ø·Ø©"], ["organization", "ÙØ¤Ø³Ø³Ø©", "ÙÙØ¸ÙØ©", "Ø´Ø±ÙØ©"], ["customer", "Ø¹ÙÙÙ", "Ø§ÙØ¹ÙÙØ§Ø¡"], ["supervise", "Ø¥Ø´Ø±Ø§Ù", "Ø£Ø´Ø±Ù", "ÙØ´Ø±Ù"], ["initiatives", "ÙØ¨Ø§Ø¯Ø±Ø§Øª", "ÙØ¨Ø§Ø¯Ø±Ø©"], ["coordinate", "ØªÙØ³ÙÙ", "ÙÙØ³Ù"], ["skills", "ÙÙØ§Ø±Ø§Øª"], ["years", "Ø³ÙÙØ§Øª", "Ø³ÙÙÙ"], ["trends", "Ø§ØªØ¬Ø§ÙØ§Øª", "Ø§ØªØ¬Ø§Ù"], ["laboratory operations", "Ø¹ÙÙÙØ§Øª Ø§ÙÙØ¹ÙÙ", "ØªØ´ØºÙÙ Ø§ÙÙØ¹ÙÙ"], ["testing protocols", "Ø¨Ø±ÙØªÙÙÙÙØ§Øª Ø§ÙØ§Ø®ØªØ¨Ø§Ø±", "Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø§ÙØ§Ø®ØªØ¨Ø§Ø±"], ["quality systems", "Ø£ÙØ¸ÙØ© Ø§ÙØ¬ÙØ¯Ø©"], ["quality system", "ÙØ¸Ø§Ù Ø§ÙØ¬ÙØ¯Ø©"], ["quality control", "Ø¶Ø¨Ø· Ø§ÙØ¬ÙØ¯Ø©", "Ø±ÙØ§Ø¨Ø© Ø§ÙØ¬ÙØ¯Ø©"], ["implementation", "ØªÙÙÙØ°", "ØªØ·Ø¨ÙÙ"], ["monitoring", "ÙØªØ§Ø¨Ø¹Ø©", "Ø±ØµØ¯"]];
+const BI=[["quality", "جودة"], ["control", "رقابة", "تحكم", "ضبط"], ["management", "إدارة"], ["manager", "مدير"], ["supervisor", "مشرف"], ["specialist", "أخصائي"], ["engineer", "مهندس"], ["technician", "فني", "فنيين"], ["system", "نظام", "أنظمة"], ["laboratory", "معمل", "مختبر", "معامل", "مختبرات"], ["lab", "معمل", "مختبر"], ["testing", "اختبار", "اختبارات", "فحص"], ["test", "اختبار", "فحص"], ["inspection", "فحص", "تفتيش", "معاينة"], ["inspector", "مفتش"], ["compliance", "مطابقة", "التزام", "امتثال"], ["specification", "مواصفات", "مواصفة"], ["audit", "مراجعة", "تدقيق", "مراجعات"], ["corrective action", "تصحيحية", "تصحيحي"], ["continuous improvement", "التحسين المستمر", "تحسين مستمر"], ["raw materials", "مواد خام", "الخام"], ["in-process", "تحت التصنيع", "أثناء التصنيع"], ["finished goods", "نهائي", "نهائية"], ["chemistry", "كيمياء"], ["chemical", "كيميائي", "كيماويات", "كيميائية"], ["bachelor", "بكالوريوس"], ["leadership", "قيادة", "يقود"], ["analytical", "تحليلي", "تحليل"], ["standards", "معايير", "أكواد"], ["documentation", "توثيق", "مستندات", "وثائق"], ["reports", "تقارير", "تقرير"], ["reporting", "تقارير", "إعداد التقارير"], ["teams", "فرق", "فريق"], ["manufacturing", "تصنيع", "إنتاج"], ["construction", "إنشاءات", "مقاولات", "بناء"], ["establish", "تأسيس"], ["maintain", "الحفاظ", "يحافظ", "استمرارية", "صيانة"], ["ensure", "يضمن", "تأكيد"], ["related", "متعلق", "ذات صلة", "المرتبطة"], ["understanding", "فهم", "إلمام", "دراية"], ["excellent", "ممتاز", "متميز"], ["strong", "قوي", "قوية"], ["programs", "برامج", "برنامج"], ["discipline", "انضباط", "تخصص"], ["multinational", "متعددة الجنسيات", "عالمية", "دولية"], ["suppliers", "موردين", "الموردين"], ["customers", "عملاء", "العملاء"], ["complaints", "شكاوى", "الشكاوى"], ["training", "تدريب", "تدريبية"], ["calibration", "معايرة"], ["instruments", "أجهزة", "أجهزة القياس"], ["statistical", "إحصائي", "إحصائية", "إحصاء"], ["concrete", "خرسانة"], ["cement", "أسمنت"], ["aggregates", "ركام"], ["admixtures", "إضافات"], ["mix design", "تصميم الخلطات", "خلطات"], ["slump", "هبوط"], ["compressive strength", "مقاومة الضغط", "اجهاد الضغط"], ["waterproofing", "عزل"], ["repair", "إصلاح", "ترميم"], ["flooring", "أرضيات"], ["formulation", "تركيب", "صياغة", "تركيبات"], ["production", "إنتاج"], ["safety", "سلامة"], ["monitoring", "متابعة", "رصد"], ["implementation", "تنفيذ", "تطبيق"], ["coordination", "تنسيق"], ["procedures", "إجراءات", "إجراء"], ["protocols", "بروتوكولات", "إجراءات"], ["non-conformance", "عدم مطابقة"], ["root cause", "السبب الجذري", "الأسباب الجذرية"], ["defects", "عيوب", "عيب"], ["rejected", "مرفوضة", "مرفوض"], ["waste", "هدر", "فاقد"], ["cost reduction", "تقليل التكلفة", "خفض التكلفة", "تقليل التكاليف"], ["key performance indicators", "مؤشرات الأداء"], ["degree", "بكالوريوس", "شهادة"], ["university", "جامعة"], ["experience", "خبرة", "الخبرة"], ["plant", "مصنع", "محطة"], ["operations", "عمليات", "تشغيل"], ["supply", "توريد", "إمداد"], ["procurement", "مشتريات"], ["customer satisfaction", "رضا العملاء"], ["communication", "تواصل", "اتصال"], ["problem solving", "حل المشكلات", "حل المشاكل"], ["attention to detail", "الاهتمام بالتفاصيل", "دقة"], ["proactive", "استباقي", "مبادر"], ["flexible", "مرن", "مرونة"], ["pharma", "أدوية", "دوائية", "صيدلية"], ["plastic", "بلاستيك", "لدائن"], ["extrusion", "بثق"], ["injection", "حقن"], ["batch", "دفعة", "تشغيلية"], ["trial mix", "خلطة تجريبية", "خلطات تجريبية"], ["approved", "معتمد", "معتمدة"], ["contractor", "مقاول"], ["consultant", "استشاري"], ["project", "مشروع", "مشروعات"], ["site", "موقع"], ["quality assurance", "ضمان الجودة"], ["sample", "عينة", "عينات"], ["sampling", "أخذ العينات", "سحب العينات"], ["results", "نتائج", "نتيجة"], ["accuracy", "دقة"], ["preventive", "وقائية"], ["internal audit", "مراجعة داخلية", "مراجعات داخلية"], ["risk", "مخاطر", "خطر"], ["process", "عملية", "عمليات"], ["product", "منتج", "منتجات"], ["materials", "مواد"], ["warehouse", "مخزن", "مستودع"], ["storage", "تخزين"], ["receiving", "استلام"], ["vendor", "مورد"], ["budget", "ميزانية"], ["analysis", "تحليل"], ["trend", "اتجاهات", "اتجاه"], ["data", "بيانات"], ["English", "الإنجليزية", "الانجليزية"], ["Arabic", "العربية"], ["national", "وطنية", "قومية"], ["Egypt", "مصر"], ["Cairo", "القاهرة"], ["corrective", "تصحيحية", "تصحيحي", "تصحيح"], ["action", "إجراء", "إجراءات"], ["continuous", "مستمر", "المستمر", "مستمرة"], ["improvement", "تحسين", "التحسين"], ["raw", "خام", "الخام"], ["finished", "نهائي", "النهائي"], ["goods", "منتجات", "بضائع", "المنتج"], ["engineering", "هندسة"], ["activities", "أنشطة", "الأنشطة"], ["organization", "مؤسسة", "منظمة", "شركة"], ["customer", "عميل", "العملاء"], ["supervise", "إشراف", "أشرف", "يشرف"], ["initiatives", "مبادرات", "مبادرة"], ["coordinate", "تنسيق", "ينسق"], ["skills", "مهارات"], ["years", "سنوات", "سنين"], ["trends", "اتجاهات", "اتجاه"], ["laboratory operations", "عمليات المعمل", "تشغيل المعمل"], ["testing protocols", "بروتوكولات الاختبار", "إجراءات الاختبار"], ["quality systems", "أنظمة الجودة"], ["quality system", "نظام الجودة"], ["quality control", "ضبط الجودة", "رقابة الجودة"], ["implementation", "تنفيذ", "تطبيق"], ["monitoring", "متابعة", "رصد"]];
 const BIN=BI.map(g=>g.map(nz));
 const BIIDX=(()=>{const m=new Map();BIN.forEach(g=>g.forEach(t=>{if(t.length<2)return;if(!m.has(t))m.set(t,[]);m.get(t).push(g)}));return m})();
 function biHit(w,text){const cands=[w].concat(variants(w));for(const c of cands){const gs=BIIDX.get(nz(c));if(!gs)continue;
@@ -388,13 +388,13 @@ function present(w,text){if(w.indexOf(" ")>-1)return w.split(" ").every(x=>prese
  for(const v of variants(w)){const re=new RegExp("(^|[^a-z0-9\\u0600-\\u06FF])"+v.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z0-9\\u0600-\\u06FF])");if(re.test(text))return true}if(biHit(w,text))return true;return false}
 function words(s){const m=nz(s).match(/[a-z][a-z0-9+#\/.-]*|[\u0600-\u06FF]{3,}/g)||[];return m.map(w=>w.replace(/^[.\-\/:]+/,"").replace(/[.\-\/:]+$/,"")).filter(w=>w.length>=3)}
 function jdTitle(jd){const L2=jd.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
- for(const l of L2)if(l.length<95&&/(engineer|manager|specialist|supervisor|technician|inspector|coordinator|lead|ÙÙÙØ¯Ø³|ÙØ¯ÙØ±|ÙØ´Ø±Ù|ÙÙÙ|ÙÙØªØ´|Ø£Ø®ØµØ§Ø¦Ù|Ø§Ø®ØµØ§Ø¦Ù|ÙØ³Ø¤ÙÙ)/i.test(l))return l;return L2[0]||""}
+ for(const l of L2)if(l.length<95&&/(engineer|manager|specialist|supervisor|technician|inspector|coordinator|lead|مهندس|مدير|مشرف|فني|مفتش|أخصائي|اخصائي|مسؤول)/i.test(l))return l;return L2[0]||""}
 function adReq(jd){const ls=jd.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
- const head=/^(?:key\s+)?(?:responsibilities|qualifications|requirements|skills|what you|about you|the role|ÙØ·ÙÙØ¨|Ø§ÙÙØ¤ÙÙØ§Øª|Ø§ÙÙØ³Ø¤ÙÙÙØ§Øª|Ø§ÙØ´Ø±ÙØ·|Ø§ÙÙÙØ§Ø±Ø§Øª)\s*:?\s*$/i;
+ const head=/^(?:key\s+)?(?:responsibilities|qualifications|requirements|skills|what you|about you|the role|مطلوب|المؤهلات|المسؤوليات|الشروط|المهارات)\s*:?\s*$/i;
  const bullets=[],prose=[];
  for(const l of ls){if(head.test(l))continue;
-  if(/^[-*â¢Â·â\u2022]/.test(l)){bullets.push(l.replace(/^[-*â¢Â·â\u2022]\s*/,""));continue}
-  if(l.length>25&&/[.:;]/.test(l)&&!/(budget|salary|Ø±Ø§ØªØ¨|Ø¬ÙÙÙ|egp|usd|sar)/i.test(l))prose.push(l)}
+  if(/^[-*•·●\u2022]/.test(l)){bullets.push(l.replace(/^[-*•·●\u2022]\s*/,""));continue}
+  if(l.length>25&&/[.:;]/.test(l)&&!/(budget|salary|راتب|جنيه|egp|usd|sar)/i.test(l))prose.push(l)}
  const out=bullets.length?bullets:prose;
  return out.filter(l=>l.length>15)}
 function adKeys(jd){const title=jdTitle(jd),req=adReq(jd),reqN=nz(req.join(" \n "));
@@ -410,13 +410,13 @@ function reqCov(req,cvn){const rows=[];
   const hit=ws.filter(w=>present(w,cvn));rows.push({line:l,frac:hit.length/ws.length,covered:hit.length/ws.length>=0.6,miss:ws.filter(w=>!present(w,cvn))})}
  const cov=rows.length?rows.filter(r=>r.covered).length/rows.length:1;return {cov:cov,rows:rows}}
 const HEADEN=["PROFESSIONAL SUMMARY","CORE COMPETENCIES","PROFESSIONAL EXPERIENCE","KEY PROJECTS","EDUCATION","CERTIFICATIONS"];
-const HEADAR=["Ø§ÙÙÙØ®Øµ Ø§ÙÙÙÙÙ","Ø§ÙÙÙØ§Ø¡Ø§Øª Ø§ÙØ£Ø³Ø§Ø³ÙØ©","Ø§ÙØ®Ø¨Ø±Ø§Øª Ø§ÙØ¹ÙÙÙØ©","Ø§ÙÙØ´Ø§Ø±ÙØ¹ Ø§ÙØ±Ø¦ÙØ³ÙØ©","Ø§ÙØªØ¹ÙÙÙ","Ø§ÙØ´ÙØ§Ø¯Ø§Øª","ÙØ¹ÙÙÙØ§Øª Ø¥Ø¶Ø§ÙÙØ©"];
+const HEADAR=["الملخص المهني","الكفاءات الأساسية","الخبرات العملية","المشاريع الرئيسية","التعليم","الشهادات","معلومات إضافية"];
 function parseAudit(){const lines=doc.map(z=>z.x),joined=lines.join("\n"),up=lines.map(x=>x.trim().toUpperCase());
  const rtl=isRtl(),heads=rtl?HEADAR:HEADEN;
  const found=heads.filter(h=>up.indexOf(h.toUpperCase())>-1||joined.indexOf(h)>-1);
  const t1=doc[1]?doc[1].x:"";
- const titleOK=!!t1&&!/[@]/.test(t1)&&!/\d{3,}/.test(t1)&&t1.length<95&&!/(summary|Ø§ÙÙÙØ®Øµ)/i.test(t1);
- const yearOnly=joined.match(/(?:^|[^\d\/])(?:19|20)\d{2}\s*[-\u2013\u2014]\s*(?:(?:19|20)\d{2}|present|current|Ø§ÙØ¢Ù|Ø§ÙØ§Ù)/gi)||[];
+ const titleOK=!!t1&&!/[@]/.test(t1)&&!/\d{3,}/.test(t1)&&t1.length<95&&!/(summary|الملخص)/i.test(t1);
+ const yearOnly=joined.match(/(?:^|[^\d\/])(?:19|20)\d{2}\s*[-\u2013\u2014]\s*(?:(?:19|20)\d{2}|present|current|الآن|الان)/gi)||[];
  const ck=[["A4 page",true],["Text layer, embedded fonts",true],["No tables",true],["Single column",true],["No text boxes or header content",true],["Standard section headings",found.length>=4],["Title line under the name",titleOK],["Dates MM/YYYY",yearOnly.length===0]];
  const ps=ck.filter(c=>c[1]).length;
  return {checks:ck,pass:ps,frac:ps/8,heads:found.length,titleOK:titleOK,dateOK:yearOnly.length===0}}
@@ -472,36 +472,36 @@ function scoreAll(){const t=T[L],box=$("score"),jd=$("jd").value.trim();
 function gateIssues(){
  const profRaw=localStorage.getItem('cv_pro')||'';
  if(!doc.length||!profRaw) return null;
- const ar=isRtl(), warn=[], T=ar?{t:'ÙÙØ¨ ÙØ´ ÙÙØ¬ÙØ¯ ÙÙ Ø§ÙØ³Ø¬Ù',e:'ØµØ§Ø­Ø¨ Ø¹ÙÙ ÙÙ Ø§ÙÙØ§Ø³ØªØ± ÙØ´ ÙÙØ¬ÙØ¯',n:'Ø±ÙÙ ÙÙ Ø§ÙÙØ§Ø³ØªØ± ÙØ´ ÙÙØ¬ÙØ¯ ÙÙ Ø§ÙØ±Ø¯',s:'ÙØ³Ù ÙØ·ÙÙØ¨ ÙØ§ÙØµ',c:'Ø§Ø¯Ø¹Ø§Ø¡ ÙØ´ ÙØ³ÙÙØ¯ ÙÙ Ø§ÙÙØ§Ø³ØªØ±',l:'ÙÙÙØ© Ø¥ÙØ¬ÙÙØ²ÙØ© Ø¬ÙÙ ÙØµ Ø¹Ø±Ø¨Ù',g:'Ø¬ÙÙÙ ÙÙØ³ÙØ± Ø£Ù ÙØ±Ø¨Ø¹ ÙØ§Ø¶Ù',b:'Ø¨ÙÙÙØªØ§Øª Ø£ÙØªØ± ÙÙ ÙØ§Ø­Ø¯Ø© ÙÙ Ø§ÙØ³Ø·Ø± (Ø£Ø¹ÙØ¯Ø© ÙØ¯ÙÙØ©)'}:{t:'Title not in registry',e:'Employer missing',n:'Figure from the master missing',s:'Required section missing',c:'Unsupported claim',l:'Latin word inside Arabic text',g:'Broken glyph or empty box',b:'More than one bullet on a line (hand-made columns)'};
+ const ar=isRtl(), warn=[], T=ar?{t:'لقب مش موجود في السجل',e:'صاحب عمل من الماستر مش موجود',n:'رقم من الماستر مش موجود في الرد',s:'قسم مطلوب ناقص',c:'ادعاء مش مسنود في الماستر',l:'كلمة إنجليزية جوه نص عربي',g:'جليف مكسور أو مربع فاضي',b:'بوليتات أكتر من واحدة في السطر (أعمدة يدوية)'}:{t:'Title not in registry',e:'Employer missing',n:'Figure from the master missing',s:'Required section missing',c:'Unsupported claim',l:'Latin word inside Arabic text',g:'Broken glyph or empty box',b:'More than one bullet on a line (hand-made columns)'};
  const cv0=doc.map(z=>z.x).join('\n');
  const cv=cv0.replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x0660));
  const cvn=nz(cv), pn=nz(profRaw), out=[];
- const ARTT={'ÙÙÙØ¯Ø³ Ø¬ÙØ¯Ø©':'Quality Engineer','ÙÙÙØ¯Ø³ Ø¬ÙØ¯Ø© Ø®Ø±Ø³Ø§ÙØ©':'Quality Engineer','ÙØ´Ø±Ù ÙØ¹ÙÙ':'Lab Supervisor','Ø£Ø®ØµØ§Ø¦Ù Ø±ÙØ§Ø¨Ø© Ø¬ÙØ¯Ø©':'Quality Control Specialist','Ø§Ø®ØµØ§Ø¦Ù Ø±ÙØ§Ø¨Ø© Ø¬ÙØ¯Ø©':'Quality Control Specialist','Ø£Ø®ØµØ§Ø¦Ù Ø¶Ø¨Ø· Ø¬ÙØ¯Ø©':'Quality Control Specialist','ÙÙÙ ÙØ¹ÙÙ':'Lab Technician'};
- const ARCO={'ÙØ¯ÙÙØ±':'Madkour','Ø§ÙÙØ¯Ø§Ø±':'Madar','ÙØ¯Ø§Ø±':'Madar','Ø±ÙÙØ§Ù':'Royal','Ø§ÙØµÙÙÙ':'Chinese','Ø§ÙØ¨ÙØ§Ø³ØªÙÙ':'International','Ø£ÙÙÙ':'Amoun','Ø§ÙÙÙ':'Amoun','Ø³ÙØ¬ÙØ§':'Sigma'};
+ const ARTT={'مهندس جودة':'Quality Engineer','مهندس جودة خرسانة':'Quality Engineer','مشرف معمل':'Lab Supervisor','أخصائي رقابة جودة':'Quality Control Specialist','اخصائي رقابة جودة':'Quality Control Specialist','أخصائي ضبط جودة':'Quality Control Specialist','فني معمل':'Lab Technician'};
+ const ARCO={'مدكور':'Madkour','المدار':'Madar','مدار':'Madar','رويال':'Royal','الصيني':'Chinese','البلاستيك':'International','أمون':'Amoun','امون':'Amoun','سيجما':'Sigma'};
  // 1 titles
- const TW=/(manager|director|chief|head of|ÙØ¯ÙØ±|Ø±Ø¦ÙØ³)/i;
- const regT=((profRaw.match(/(?:Official title|Title|Ø§ÙÙØ³ÙÙ|Ø§ÙÙÙØ¨)[^\n]*/gi)||[]).join(' '))+' '+((profRaw.match(/Quality Engineer|Lab Supervisor|Quality Control Specialist/gi)||[]).join(' '));
+ const TW=/(manager|director|chief|head of|مدير|رئيس)/i;
+ const regT=((profRaw.match(/(?:Official title|Title|المسمى|اللقب)[^\n]*/gi)||[]).join(' '))+' '+((profRaw.match(/Quality Engineer|Lab Supervisor|Quality Control Specialist/gi)||[]).join(' '));
  const head=(doc[1]?doc[1].x:'').trim();
  if(head&&TW.test(head)&&!TW.test(regT)) out.push([T.t,head.slice(0,70)]);
  for(const z of doc){if(z.t=='r'){const t=z.x.split('|')[0].trim(); const te=(ar&&ARTT[t])?ARTT[t]:t; if(te&&te.length>3&&!pn.includes(nz(te))&&!/\d/.test(te)) out.push([T.t,t.slice(0,60)])}}
  // 1b headline: may not be the ad title verbatim; level word without registry backing = warning
- const norm=t=>nz(String(t||'')).replace(/\s+/g,' ').replace(/(^|\s)Ø§Ù/g,'$1').trim();
+ const norm=t=>nz(String(t||'')).replace(/\s+/g,' ').replace(/(^|\s)ال/g,'$1').trim();
  const adT=norm(jdTitle(document.getElementById('jd')?document.getElementById('jd').value:''));
  const hN=norm(head);
  const adC=norm(adT.split(/[\u2014\u2013\-,|:]/)[0]), hC=norm(head.split(/[\u2014\u2013\-,|:]/)[0]);
- if(adC.length>4&&(hC===adC||hC.indexOf(adC)>-1||adC.indexOf(hC)>-1)) out.push([T.t,(ar?'Ø§ÙØ¹ÙÙØ§Ù ÙÙ Ø¹ÙÙØ§Ù Ø§ÙØ¥Ø¹ÙØ§Ù Ø­Ø±ÙÙÙØ§: ':'Headline is the ad title verbatim: ')+head.slice(0,70)]);
- if(TW.test(head)&&!TW.test(regT)) warn.push(ar?'Ø§ÙØ¹ÙÙØ§Ù Ø¨ÙÙÙÙ ÙØ³ØªÙÙ ÙØ³ØªÙØ¯Ù ('+(head.match(/Manager|ÙØ¯ÙØ±/i)||[''])[0]+') ÙØ´ ÙÙØ¨ Ø­Ø§ØµÙ Ø¹ÙÙÙ â Ø¹Ø¯ÙÙ ÙØªØ­Ø°ÙØ±':'Headline states a target level, not a held title â passed with a warning');
+ if(adC.length>4&&(hC===adC||hC.indexOf(adC)>-1||adC.indexOf(hC)>-1)) out.push([T.t,(ar?'العنوان هو عنوان الإعلان حرفيًا: ':'Headline is the ad title verbatim: ')+head.slice(0,70)]);
+ if(TW.test(head)&&!TW.test(regT)) warn.push(ar?'العنوان بيقول مستوى مستهدف ('+(head.match(/Manager|مدير/i)||[''])[0]+') مش لقب حاصل عليه — عدّى كتحذير':'Headline states a target level, not a held title — passed with a warning');
  // 8 two bullets on one line = model-made columns; in RTL the left column's bullets land on the left
- for(const z of doc){const nb=(z.x.match(/[â¢Â·â]/g)||[]).length; if(nb>1) out.push([T.b,(ar?'Ø³Ø·Ø± ÙÙÙ '+nb+' Ø¨ÙÙÙØªØ§Øª: ':'line has '+nb+' bullets: ')+z.x.slice(0,50)]);}
+ for(const z of doc){const nb=(z.x.match(/[•·●]/g)||[]).length; if(nb>1) out.push([T.b,(ar?'سطر فيه '+nb+' بوليتات: ':'line has '+nb+' bullets: ')+z.x.slice(0,50)]);}
  // 2 real employers from the profile
  const emps=[];
- for(const m of profRaw.matchAll(/^#{2,5}\s*\[[A-Z]\d\]\s*[â\-â]\s*([^\n]+)$/gm)){
+ for(const m of profRaw.matchAll(/^#{2,5}\s*\[[A-Z]\d\]\s*[—\-–]\s*([^\n]+)$/gm)){
    const seg=profRaw.slice(m.index,m.index+700); if(!/REAL EMPLOYER/i.test(seg)) continue;
    const raw=m[1]; const lat=(raw.match(/[A-Za-z][A-Za-z0-9&.,'\- ]{3,}/g)||[]).join(' ');
    const nm=(lat||raw).replace(/\(.*?\)/g,' ');
    const GEN=/^(ready|mix|concrete|company|construction|project|group|industries|factory|plastic|advanced|new|administrative|capital|the|and|for|of|systems|products|engineering|arab)$/i;
    const toks=nm.split(/[^A-Za-z]+/).filter(w=>w.length>=5&&!GEN.test(w));
-   const ARAL={International:['Ø§ÙØ¯ÙÙÙ','Ø¯ÙÙÙ','Ø§ÙØ¨ÙØ§Ø³ØªÙÙ'],Chinese:['Ø§ÙØµÙÙÙ','ØµÙÙÙ'],Madkour:['ÙØ¯ÙÙØ±'],Madar:['Ø§ÙÙØ¯Ø§Ø±','ÙØ¯Ø§Ø±'],Royal:['Ø±ÙÙØ§Ù'],Amoun:['Ø£ÙÙÙ','Ø§ÙÙÙ'],Sigma:['Ø³ÙØ¬ÙØ§'],Plastic:['Ø§ÙØ¨ÙØ§Ø³ØªÙÙ']};
+   const ARAL={International:['الدولي','دولي','البلاستيك'],Chinese:['الصيني','صيني'],Madkour:['مدكور'],Madar:['المدار','مدار'],Royal:['رويال'],Amoun:['أمون','امون'],Sigma:['سيجما'],Plastic:['البلاستيك']};
    const arHit=Object.keys(ARCO).some(k=>raw.indexOf(k)>-1&&cv.includes(k))||toks.some(w=>(ARAL[w]||[]).some(a=>cv.includes(a)));
    if(toks.length&&!arHit&&!toks.some(w=>cvn.includes(nz(w)))) emps.push(toks.join('/'));
  }
@@ -511,17 +511,17 @@ function gateIssues(){
  const figs=new Set();
  for(const m of sec9.matchAll(/(\d{1,3})\s?%/g)) figs.add(m[1]+'%');
  for(const m of sec9.matchAll(/\b(\d{1,3},\d{3})\b/g)) figs.add(m[1]);
- for(const m of sec9.matchAll(/(\d{1,2})\s*(?:mix designs|ØªØµÙÙÙ Ø®ÙØ·Ø©|ØªØµØ§ÙÙÙ Ø®ÙØ·Ø§Øª)/gi)) figs.add(m[1]+' mix');
- for(const m of sec9.matchAll(/(\d{1,2})\s*(?:lab technicians|laboratory technicians|ÙÙÙ(?:ÙÙ|ÙÙ ÙØ¹ÙÙ)?)/gi)) figs.add(m[1]+' tech');
+ for(const m of sec9.matchAll(/(\d{1,2})\s*(?:mix designs|تصميم خلطة|تصاميم خلطات)/gi)) figs.add(m[1]+' mix');
+ for(const m of sec9.matchAll(/(\d{1,2})\s*(?:lab technicians|laboratory technicians|فني(?:ين|ين معمل)?)/gi)) figs.add(m[1]+' tech');
  const missF=[...figs].filter(f=>{
    if(f.endsWith('%')) return !cv.replace(/\s/g,'').includes(f);
-   if(f.endsWith(' mix')) return !new RegExp(f.split(' ')[0]+'\\s*(?:mix|ØªØµÙÙÙ|Ø®ÙØ·)','i').test(cv);
+   if(f.endsWith(' mix')) return !new RegExp(f.split(' ')[0]+'\\s*(?:mix|تصميم|خلط)','i').test(cv);
    if(f.endsWith(' tech')) return ar?false:!new RegExp(f.split(' ')[0]+'\\s*(?:lab|laboratory|technicians)','i').test(cv);
    return !cv.replace(/[\s,]/g,'').includes(f.replace(',',''));
  });
  if(missF.length) out.push([T.n,missF.join(', ')]);
  // 4 sections
- const need=ar?['Ø§ÙØªØ¹ÙÙÙ','Ø§ÙØ´ÙØ§Ø¯Ø§Øª','ÙØ¹ÙÙÙØ§Øª Ø¥Ø¶Ø§ÙÙØ©']:['EDUCATION','CERTIFICATIONS','ADDITIONAL INFORMATION'];
+ const need=ar?['التعليم','الشهادات','معلومات إضافية']:['EDUCATION','CERTIFICATIONS','ADDITIONAL INFORMATION'];
  const up=doc.filter(z=>z.t=='h').map(z=>z.x.trim().toUpperCase());
  const missS=need.filter(n=>!up.some(h=>h.indexOf(n.toUpperCase())>-1));
  if(missS.length) out.push([T.s,missS.join(', ')]);
@@ -536,7 +536,7 @@ function gateIssues(){
   for(const z of doc){ if(z.t=='h'||z.t=='c'||z.t=='r') continue; if(CERT.test(z.x)) continue;
     const lat=(z.x.match(/[A-Za-z][A-Za-z0-9.&\/+\-]{1,}/g)||[]);
     for(const w of lat){ if(OKW.test(w)) continue; if(/^[A-Z]{2,6}$/.test(w)) continue; if(/\d/.test(w)) continue;
-      out.push([T.l,w+' â '+z.x.slice(0,40)]); break; } }
+      out.push([T.l,w+' — '+z.x.slice(0,40)]); break; } }
  }
  // 7 broken glyphs
  const bad=cv.match(/[\u25A1\u25A0\uFFFD\u2610\u2612]/g);
@@ -553,14 +553,14 @@ function gate(){
  if(iss===null){el.innerHTML='';el.className='';if(dx)dx.disabled=false;if(pf)pf.disabled=false;return null}
  if(!iss.length){
   el.className='gate ok';
-  el.innerHTML='<b>'+(ar?'â Ø§ÙØ³ÙØ±Ø© ÙØ·Ø§Ø¨ÙØ© ÙÙÙØ§Ø³ØªØ±':'â CV matches the master')+'</b>'
-   +(warn&&warn.length?'<div class="warn">â  '+warn.map(esc).join('<br>â  ')+'</div>':'')
-   +'<div style="font-size:12px;opacity:.8">'+(ar?'ÙÙ Ø§ÙØ£ÙÙØ§Ø¨ ÙÙ Ø§ÙØ³Ø¬ÙØ ÙÙÙ ØµØ§Ø­Ø¨ Ø¹ÙÙ ÙØ±ÙÙ ÙÙØ¬ÙØ¯Ø ÙØ§ÙØ£ÙØ³Ø§Ù ÙØ§ÙÙØ©.':'All titles come from the registry, every employer and figure is present, and all sections are there.')+'</div>';
+  el.innerHTML='<b>'+(ar?'✓ السيرة مطابقة للماستر':'✓ CV matches the master')+'</b>'
+   +(warn&&warn.length?'<div class="warn">⚠ '+warn.map(esc).join('<br>⚠ ')+'</div>':'')
+   +'<div style="font-size:12px;opacity:.8">'+(ar?'كل الألقاب من السجل، وكل صاحب عمل ورقم موجود، والأقسام كاملة.':'All titles come from the registry, every employer and figure is present, and all sections are there.')+'</div>';
   if(dx)dx.disabled=false; if(pf)pf.disabled=false;
   return [];
  }
  el.className='gate bad';
- el.innerHTML='<b>'+(ar?'â Ø§ÙØ±Ø¯ ÙØ´ ÙØ·Ø§Ø¨Ù ÙÙÙØ§Ø³ØªØ± â Ø§ÙØªØµØ¯ÙØ± ÙØªÙÙÙ':'â Reply does not match the master â export blocked')+'</b><ul style="margin:6px 0 8px 0;padding-inline-start:18px">'+iss.map(x=>'<li><b>'+esc(x[0])+':</b> '+esc(x[1])+'</li>').join('')+'</ul><button id="regen" class="'+(document.getElementById('gen')?document.getElementById('gen').className:'')+'">'+(ar?'ÙÙÙØ¯ ØªØ§ÙÙ':'Generate again')+'</button>';
+ el.innerHTML='<b>'+(ar?'✕ الرد مش مطابق للماستر — التصدير متوقف':'✕ Reply does not match the master — export blocked')+'</b><ul style="margin:6px 0 8px 0;padding-inline-start:18px">'+iss.map(x=>'<li><b>'+esc(x[0])+':</b> '+esc(x[1])+'</li>').join('')+'</ul><button id="regen" class="'+(document.getElementById('gen')?document.getElementById('gen').className:'')+'">'+(ar?'ولّد تاني':'Generate again')+'</button>';
  const rb=document.getElementById('regen'); if(rb) rb.onclick=()=>{const g=document.getElementById('gen'); if(g)g.click();};
  if(dx)dx.disabled=true; if(pf)pf.disabled=true;
  return iss;
@@ -577,7 +577,7 @@ function letterUI(){const t=T[L];$("l_h").textContent=t.l_h;$("l_note").textCont
 function letterPrompt(){const eng=localStorage.getItem("cv_eng"),pro=localStorage.getItem("cv_pro"),jd=$("jd").value.trim();
  const t=T[L];if(!eng||!pro||!jd){$("lst").textContent=t.lnodata;return}
  const ar=$("llang").value=="ar";
- const rel=($("lrel").value||"").trim()||(ar?"ÙØ³ØªØ¹Ø¯ ÙÙØ§ÙØªÙØ§Ù Ø¥ÙÙ Ø§ÙØ³Ø¹ÙØ¯ÙØ©Ø ÙÙÙÙ Ø§ÙØ¥ÙØ§ÙØ© ÙØªÙ Ø¨Ø±Ø¹Ø§ÙØ© ØµØ§Ø­Ø¨ Ø§ÙØ¹ÙÙ.":"Willing to relocate to Saudi Arabia; transfer of residence is subject to employer sponsorship.");
+ const rel=($("lrel").value||"").trim()||(ar?"مستعد للانتقال إلى السعودية، ونقل الإقامة يتم برعاية صاحب العمل.":"Willing to relocate to Saudi Arabia; transfer of residence is subject to employer sponsorship.");
  const city=($("lcity").value||"").trim(),comp=($("lcomp").value||"").trim();
  const p=`Write ONE cover letter${ar?" in Modern Standard Arabic (right-to-left, keep company names, standards and certification names in English)":" in English"} for the job in JOB DESCRIPTION, using ONLY MASTER PROFILE as the source of facts about the candidate.
 
