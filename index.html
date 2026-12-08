@@ -21,12 +21,12 @@ main{max-width:900px;margin:0 auto;padding:14px}.card{background:#fff;border-rad
 textarea{width:100%;min-height:200px;border:1px solid #c5cdd9;border-radius:8px;padding:10px;font:14px/1.5 system-ui}
 label{display:block;font-weight:600;margin:8px 0 4px}.st{font-size:13px;color:#4a5a70}.good{color:#1b7f4b}.bad{color:#b3261e}
 .hide{display:none}.row{display:flex;gap:8px;flex-wrap:wrap}.warn{background:#fff6dd;border:1px solid #e8cf80;padding:10px;border-radius:8px;font-size:13px}
-#prev{background:#fff;padding:24px;border:1px solid #c5cdd9;border-radius:8px;min-height:200px}
-#prev h1{font-size:22px;margin:0 0 4px}#prev h2{font-size:14px;border-bottom:1px solid #444;margin:14px 0 6px;letter-spacing:.5px}
-#prev p{margin:3px 0}#prev ul{margin:3px 0;padding-inline-start:22px}
+#prev{background:#fff;padding:22px;border:1px solid #c5cdd9;border-radius:8px;min-height:200px;font-family:"Noto Sans",system-ui,Arial,sans-serif;font-size:10pt;line-height:1.0;color:#333}
+#prev h1{font-size:22pt;font-weight:700;color:#1f3864;margin:0 0 2pt;line-height:1.05;text-align:center}#prev h2{font-size:10.5pt;font-weight:700;color:#1f3864;border-bottom:1px solid #b4c6e7;margin:13pt 0 5pt;padding-bottom:2pt;letter-spacing:.5px;line-height:1.0}
+#prev p{margin:0 0 1.5pt}#prev ul{margin:0;padding-inline-start:18pt}#prev li{margin:0 0 2.4pt;line-height:1.0}
 @media(max-width:640px){header{padding:8px 10px;gap:8px}header h1{font-size:13px;line-height:1.2}header .btn{width:auto;margin:0;padding:7px 10px;font-size:12px}main{padding:10px}.card{padding:12px}.btn{width:100%;margin:6px 0;padding:13px}.row .btn,.btn.sm{width:auto}nav button{padding:11px 4px;font-size:13px}textarea{min-height:150px}}
 .btn.sm{width:auto;padding:10px 12px}
-#score .big{font-size:34px;font-weight:800;line-height:1}#prev .cvt{font-size:13px;color:#4a5a70;margin:0 0 8px}
+#score .big{font-size:34px;font-weight:800;line-height:1}#prev .cvt{font-size:11pt;color:#333;margin:0 0 1pt;text-align:center}#prev .cvc{font-size:8.8pt;color:#595959;margin:0 0 2pt;text-align:center}#prev .cvj{font-size:10.8pt;font-weight:700;color:#1f3864;margin:9pt 0 .5pt}#prev .cvr{font-size:9pt;font-style:italic;color:#595959;margin:0 0 3pt}#prev .cvsm{font-size:9pt;color:#595959;margin:1pt 0}#prev[dir=rtl]{font-family:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif}#prev[dir=rtl] h1{font-size:21pt}#prev[dir=rtl] h2{margin-top:8pt}#prev[dir=rtl] .cvc{font-size:9pt}#prev[dir=rtl] .cvsm{font-size:8.2pt}#prev[dir=rtl] .cvj{margin-top:7pt}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;margin-inline-end:6px;color:#fff}
 .tag.c{background:#1b7f4b}.tag.l{background:#c98a00}.tag.n{background:#b3261e}
 .pa{width:100%;border-collapse:collapse;font-size:12px}.pa td{padding:2px 4px;border-bottom:1px dashed #d5dce6}
@@ -36,7 +36,7 @@ label{display:block;font-weight:600;margin:8px 0 4px}.st{font-size:13px;color:#4
 #score .dim{display:flex;justify-content:space-between;border-bottom:1px dashed #d5dce6;padding:4px 0;font-size:13px}
 .bar{height:8px;background:#e3e9f1;border-radius:6px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%}
 .ok{background:#1b7f4b}.mid{background:#c98a00}.low{background:#b3261e}
-@media print{body *{visibility:hidden}#prev,#prev *{visibility:visible}#prev{position:absolute;inset:0;border:0;padding:0}@page{size:A4;margin:1.4cm}}
+@media print{body *{visibility:hidden}#prev,#prev *{visibility:visible}#prev{position:absolute;inset:0;border:0;padding:0;border-radius:0}#prev h2,#prev .cvj{break-after:avoid}#prev li{break-inside:avoid}@page{size:A4;margin:0.95cm 1.25cm}}
 </style></head><body>
 <header><h1 id="ttl"></h1><button class="btn alt" id="langb"></button></header>
 <nav><button data-t="setup"></button><button data-t="build"></button><button data-t="result"></button><button data-t="letter"></button></nav>
@@ -177,13 +177,18 @@ if(/^[-*•·●]\s+/.test(l)){out.push({t:"b",x:l.replace(/^[-*•·●]\s+/,""
 if(first){out.push({t:"n",x:l});first=false;continue}
 if(out.length==1&&!/[@]|\d{3,}/.test(l)&&l.length<95){out.push({t:"t",x:l});continue}
 const letters=l.replace(/[^A-Za-z]/g,"");const isH=(letters.length>2&&l==l.toUpperCase()&&!AR.test(l)&&l.length<60)||(/^[\u0600-\u06FF ]{3,30}:?$/.test(l)&&out.length>1&&l.split(" ").length<=4&&/الملخص|الخبرات|الخبرة|التعليم|الشهادات|المهارات|الكفاءات|المشاريع|اللغات/.test(l));
-out.push({t:isH?"h":"p",x:l.replace(/:$/,"")})}return out}
+out.push({t:isH?"h":"p",x:l.replace(/:$/,"")})}
+for(let i=0;i<out.length;i++){const z=out[i];
+if(z.t=="p"){if(i==2&&/@|\d{3}[\s\-]?\d{3}/.test(z.x))z.t="c";else if(/^(Earlier career|\u0645\u0633\u064a\u0631\u0629 \u0633\u0627\u0628\u0642\u0629)/i.test(z.x))z.t="sm"}}
+for(let i=1;i<out.length;i++){const z=out[i];
+if(z.t=="p"&&z.x.split("|").length>=3&&/(19|20)\d\d/.test(z.x)&&out[i-1].t=="p"){out[i-1].t="j";z.t="r"}}
+return out}
 function isRtl(){const d=$("dir").value;if(d!="auto")return d=="rtl";const j=doc.map(z=>z.x).join(" ");return(j.match(/[\u0600-\u06FF]/g)||[]).length>j.length*0.3}
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function show(){doc=parse($("rep").value);if(!doc.length)return;const r=isRtl(),p=$("prev");p.dir=r?"rtl":"ltr";let h="",ul=false;
 for(const z of doc){if(z.t!="b"&&ul){h+="</ul>";ul=false}
-if(z.t=="b"){if(!ul){h+="<ul>";ul=true}h+=`<li>${esc(z.x)}</li>`}else if(z.t=="n")h+=`<h1>${esc(z.x)}</h1>`;else if(z.t=="t")h+=`<p class="cvt">${esc(z.x)}</p>`;else if(z.t=="h")h+=`<h2>${esc(z.x)}</h2>`;else h+=`<p>${esc(z.x)}</p>`}
-if(ul)h+="</ul>";p.innerHTML=h;p.style.fontFamily=r?"Arial,Tahoma,sans-serif":"Calibri,Arial,sans-serif";$("pc").classList.remove("hide");atsScore()}
+if(z.t=="b"){if(!ul){h+="<ul>";ul=true}h+=`<li>${esc(z.x)}</li>`}else if(z.t=="n")h+=`<h1>${esc(z.x)}</h1>`;else if(z.t=="t")h+=`<p class="cvt">${esc(z.x)}</p>`;else if(z.t=="c")h+=`<p class="cvc">${esc(z.x)}</p>`;else if(z.t=="h")h+=`<h2>${esc(z.x)}</h2>`;else if(z.t=="j")h+=`<p class="cvj">${esc(z.x)}</p>`;else if(z.t=="r")h+=`<p class="cvr">${esc(z.x)}</p>`;else if(z.t=="sm")h+=`<p class="cvsm">${esc(z.x)}</p>`;else h+=`<p>${esc(z.x)}</p>`}
+if(ul)h+="</ul>";p.innerHTML=h;p.style.fontFamily=r?'"Noto Sans Arabic","Noto Sans",system-ui,sans-serif':'"Noto Sans",system-ui,Arial,sans-serif';$("pc").classList.remove("hide");atsScore()}
 $("go").onclick=show;$("dir").onchange=show;
 $("pdf").onclick=()=>{document.title="CV";window.print()};
 // ---- minimal DOCX (stored zip, no libraries)
@@ -198,16 +203,29 @@ cen.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0x21,0,...u32(c),..
 off+=lh.length+d.length}
 let cs=0;for(const c of cen){parts.push(c);cs+=c.length}
 parts.push(new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(cen.length),...u16(cen.length),...u32(cs),...u32(off),0,0]));return new Blob(parts,{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})}
-function docx(){const r=isRtl(),font=r?"Arial":"Calibri";
-const run=(x,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>${o.b?"<w:b/><w:bCs/>":""}${r?"<w:rtl/>":""}<w:sz w:val="${o.sz||22}"/><w:szCs w:val="${o.sz||22}"/></w:rPr><w:t xml:space="preserve">${esc(x)}</w:t></w:r>`;
-const par=(x,o={})=>`<w:p><w:pPr>${o.bul?'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>':""}${o.line?'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="444444"/></w:pBdr>':""}${r?"<w:bidi/>":""}<w:spacing w:before="${o.bef||0}" w:after="${o.aft||40}"/></w:pPr>${run(x,o)}</w:p>`;
-let body="";for(const z of doc){if(z.t=="n")body+=par(z.x,{b:1,sz:32});else if(z.t=="t")body+=par(z.x,{sz:20,aft:80});else if(z.t=="h")body+=par(z.x,{b:1,sz:24,line:1,bef:200});else if(z.t=="b")body+=par(z.x,{bul:1});else body+=par(z.x)}
+function docx(){const r=isRtl(),lf="Noto Sans",cf=r?"Noto Sans Arabic":"Noto Sans";
+const run=(x,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="${lf}" w:hAnsi="${lf}" w:cs="${cf}"/>${o.b?"<w:b/><w:bCs/>":""}${o.i?"<w:i/><w:iCs/>":""}${o.c?`<w:color w:val="${o.c}"/>`:""}${r?"<w:rtl/>":""}<w:sz w:val="${o.sz||20}"/><w:szCs w:val="${o.sz||20}"/></w:rPr><w:t xml:space="preserve">${esc(x)}</w:t></w:r>`;
+const par=(x,o={})=>`<w:p><w:pPr>${o.bul?'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>':""}${o.keep?"<w:keepNext/>":""}${o.line?'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="B4C6E7"/></w:pBdr>':""}${o.jc?`<w:jc w:val="${o.jc}"/>`:""}${r?"<w:bidi/>":""}<w:spacing w:before="${o.bef||0}" w:after="${o.aft||0}" w:line="${o.ln||240}" w:lineRule="auto"/>${o.ind?`<w:ind w:left="${o.ind}" w:hanging="${o.hang}"/>`:""}</w:pPr>${run(x,o)}</w:p>`;
+let body="",curH="";
+for(const z of doc){
+if(z.t=="n")body+=par(z.x,{b:1,sz:r?42:44,c:"1F3864",jc:"center",aft:40,ln:250});
+else if(z.t=="t")body+=par(z.x,{sz:22,c:"333333",jc:"center",aft:30});
+else if(z.t=="c")body+=par(z.x,{sz:18,c:"595959",jc:"center",aft:60});
+else if(z.t=="h"){curH=z.x;body+=par(r?z.x:z.x.toUpperCase(),{b:1,sz:21,c:"1F3864",line:1,bef:r?160:260,aft:r?70:100,keep:1,ln:240})}
+else if(z.t=="j")body+=par(z.x,{b:1,sz:22,c:"1F3864",bef:r?140:180,aft:10,keep:1,ln:240});
+else if(z.t=="r")body+=par(z.x,{sz:18,i:1,c:"595959",aft:60,keep:1,ln:240});
+else if(z.t=="sm")body+=par(z.x,{sz:r?16:18,c:"595959",aft:20,ln:r?182:235});
+else if(z.t=="b"){const cmp=/^(CORE COMPETENCIES|\u0627\u0644\u0643\u0641\u0627\u0621\u0627\u062a)/.test(curH);
+body+=par(z.x,{bul:1,sz:r?18:19,aft:cmp?(r?8:18):(r?24:48),ln:r?180:228})}
+else body+=par(z.x,{sz:20,aft:60,ln:r?182:235});
+}
 const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
-const files=[["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/></Types>'],
+const files=[["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
 ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-["word/_rels/document.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>'],
-["word/numbering.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="360" w:hanging="260"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`],
-["word/document.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="794" w:right="1020" w:bottom="794" w:left="1020" w:header="720" w:footer="720" w:gutter="0"/>${r?"<w:bidi/>":""}</w:sectPr></w:body></w:document>`]];
+["word/styles.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${lf}" w:hAnsi="${lf}" w:cs="${cf}"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>`],
+["word/_rels/document.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+["word/numbering.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="${r?'right':'left'}"/><w:pPr><w:ind w:left="360" w:hanging="260"/></w:pPr><w:rPr><w:rFonts w:ascii="${lf}" w:hAnsi="${lf}" w:cs="${cf}"/><w:sz w:val="${r?18:19}"/><w:szCs w:val="${r?18:19}"/></w:rPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`],
+["word/document.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="${r?510:539}" w:right="${r?765:709}" w:bottom="${r?425:482}" w:left="${r?765:709}" w:header="360" w:footer="360" w:gutter="0"/>${r?"<w:bidi/>":""}</w:sectPr></w:body></w:document>`]];
 return zip(files)}
 $("dx").onclick=()=>{show();if(!doc.length)return;const a=document.createElement("a");a.href=URL.createObjectURL(docx());a.download="CV.docx";document.body.appendChild(a);a.click();a.remove()};
 
