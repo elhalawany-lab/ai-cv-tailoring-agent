@@ -36,9 +36,18 @@ label{display:block;font-weight:600;margin:8px 0 4px}.st{font-size:13px;color:#4
 #score .dim{display:flex;justify-content:space-between;border-bottom:1px dashed #d5dce6;padding:4px 0;font-size:13px}
 .bar{height:8px;background:#e3e9f1;border-radius:6px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%}
 .ok{background:#1b7f4b}.mid{background:#c98a00}.low{background:#b3261e}
+#refp{position:fixed;inset-inline-end:12px;top:56px;z-index:60;width:min(430px,94vw);background:#fff;border:1px solid #c7d2e0;border-radius:12px;box-shadow:0 12px 30px rgba(15,35,64,.18);padding:14px 16px;font-size:13px;line-height:1.55;text-align:start}
+#refp.hide{display:none}#refp h3{margin:0 0 8px;font-size:14px;color:#1f3864}
+#refp .rv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #d5dce6;padding:4px 0}
+#refp .rv span:last-child{font-weight:700;white-space:nowrap}
+#refp .good{color:#1b7f4b}#refp .bad{color:#b3261e}#refp .warnx{color:#c98a00}
+#refp .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}#refp small{color:#5a6a80;display:block;margin-top:8px;line-height:1.5}
+#refp .verdict{margin-top:10px;padding:8px 10px;border-radius:8px;font-size:12.5px}
+#refp .verdict.ok{background:#e7f6ee;border:1px solid #9ed8b6}#refp .verdict.no{background:#fdecea;border:1px solid #f0b4ae}
 @media print{body *{visibility:hidden}#prev,#prev *{visibility:visible}#prev{position:absolute;inset:0;border:0;padding:0;border-radius:0}#prev h2,#prev .cvj{break-after:avoid}#prev li{break-inside:avoid}@page{size:A4;margin:0.95cm 1.25cm}}
 </style></head><body>
-<header><h1 id="ttl"></h1><button class="btn alt" id="langb"></button></header>
+<header><h1 id="ttl"></h1><button class="btn alt" id="refbtn"></button><button class="btn alt" id="langb"></button></header>
+<div id="refp" class="hide"><h3 id="refh"></h3><div id="reflist"></div><div class="verdict" id="refverdict"></div><div class="acts"><button class="btn" id="refgo"></button><button class="btn alt" id="refx"></button></div><small id="refnote"></small></div>
 <nav><button data-t="setup"></button><button data-t="build"></button><button data-t="result"></button><button data-t="letter"></button></nav>
 <main>
 <section id="setup" class="card hide">
@@ -108,7 +117,7 @@ gen:"ولّد السيرة بالذكاء الاصطناعي",gwait:"بيتم ا
 nokey:"اختار المزود واكتب المفتاح في الإعداد.",kwt:"مطابقة كلمات الوظيفة",kwc:"كلمات موجودة",kwm:"كلمات ناقصة (راجعها، ولا تضيف غير اللي عندك فعلاً):",
 e429:"وصلت لحد الاستخدام المجاني (طلبات في الدقيقة أو في اليوم). استنى شوية أو جرب نموذج تاني.",e401:"المفتاح مرفوض. اتأكد منه.",
 e400:"الطلب مرفوض، غالباً طويل زيادة عن النموذج. جرب نموذج بسياق أكبر.",etoo:"الطلب كبير على النموذج ده (تقدير التوكنز أكبر من حده). اختار نموذج بسياق أكبر. التطبيق ما بيقصّش من قواعد المحرك.",
-enet:"مفيش اتصال بالمزود. اتأكد من الإنترنت.",eempty:"المزود رجّع رد فاضي.",loaded:"النماذج اتحملت: "},
+enet:"مفيش اتصال بالمزود. اتأكد من الإنترنت.",eempty:"المزود رجّع رد فاضي.",loaded:"النماذج اتحملت: ",ref:"تحديث",bApp:"بناء التطبيق",bExp:"البناء ده بيتوقع",bEng:"ملف المحرك المحمّل",bPro:"الماستر بروفايل المحمّل",bOk:"مطابق",bOld:"أقدم من المتوقع — أعد رفع الملف",bUnknown:"النسخة مش مقروءة",bNone:"غير محمّل",bFine:"الملفات المحمّلة مطابقة للبناء الحالي.",bNeed:"في ملف ناقص أو قديم. أعد رفعه من تبويب الإعداد عشان تشتغل على النسخة الحالية.",refGo:"إعادة التحميل الآن (تجاوز الكاش)",refClose:"إغلاق",refNote:"التحميل بيتجاوز كاش المتصفح. لو التطبيق متثبت على الشاشة الرئيسية، اقفله وافتحه تاني بعد التحديث."},
 en:{ttl:"AI - CV Tailoring Agent",lang:"عربي",tabs:["Setup","Build prompt","CV & export","Gulf letter"],
 priv:"Your files are stored only on this device (in the browser). The app itself holds no personal data and nothing is uploaded, unless you press the AI generate button (then the prompt is sent to the provider you picked).",
 eng:"Engine file (ai_cv_engine)",pro:"Master profile file",ok:"loaded",no:"not loaded",clr:"Remove files from this device",
@@ -123,10 +132,10 @@ gen:"Generate CV with AI",gwait:"Generating… (can take a minute)",gdone:"Done.
 nokey:"Pick a provider and enter the key in Setup.",kwt:"Job keyword match",kwc:"keywords found",kwm:"Missing keywords (review; only add what is true for you):",
 e429:"Free usage limit reached (requests per minute or per day). Wait a bit or try another model.",e401:"The key was rejected. Check it.",
 e400:"Request rejected, likely too long for this model. Try a model with a larger context.",etoo:"The prompt looks too big for this model (estimated tokens exceed its limit). Pick a model with a larger context. The app does not trim the engine rules.",
-enet:"Cannot reach the provider. Check your connection.",eempty:"The provider returned an empty reply.",loaded:"Models loaded: "}};
+enet:"Cannot reach the provider. Check your connection.",eempty:"The provider returned an empty reply.",loaded:"Models loaded: ",ref:"Refresh",bApp:"App build",bExp:"This build expects",bEng:"Engine file loaded",bPro:"Master profile loaded",bOk:"matches",bOld:"older than this build expects — re-upload",bUnknown:"version not readable",bNone:"not loaded",bFine:"The loaded files match this build.",bNeed:"A file is missing or older. Re-upload it from Setup to work on the current version.",refGo:"Reload now (bypass cache)",refClose:"Close",refNote:"Reload bypasses the browser cache. If you installed the app to your home screen, close and reopen it after the update."}};
 let L=localStorage.getItem("ui")||"ar";const $=i=>document.getElementById(i);
 function ui(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
-$("ttl").textContent=t.ttl;$("langb").textContent=t.lang;document.querySelectorAll("nav button").forEach((b,i)=>b.textContent=t.tabs[i]);
+$("ttl").textContent=t.ttl;$("langb").textContent=t.lang;$("refbtn").textContent=t.ref;$("refh").textContent=t.ref;$("refgo").textContent=t.refGo;$("refx").textContent=t.refClose;$("refnote").textContent=t.refNote;if(!$("refp").classList.contains("hide"))refreshUI();document.querySelectorAll("nav button").forEach((b,i)=>b.textContent=t.tabs[i]);
 $("privnote").textContent=t.priv;$("l_eng").textContent=t.eng;$("l_pro").textContent=t.pro;$("clr").textContent=t.clr;$("l_jd").textContent=t.jd;
 $("l_cvl").textContent=t.cvl;$("l_sec").textContent=t.sec;$("mk").textContent=t.mk;$("cp").textContent=t.cp;$("hint").textContent=t.hint;
 $("l_rep").textContent=t.rep;$("go").textContent=t.go;$("dx").textContent=t.dx;$("pdf").textContent=t.pdf;$("pnote").textContent=t.pnote;
@@ -138,6 +147,25 @@ const TABS=["setup","build","result","letter"];
 function tab(n){TABS.forEach((x,i)=>{$(x).classList.toggle("hide",x!=n);document.querySelectorAll("nav button")[i].classList.toggle("on",x==n)})}
 document.querySelectorAll("nav button").forEach((b,i)=>b.onclick=()=>tab(TABS[i]));
 $("langb").onclick=()=>{L=L=="ar"?"en":"ar";localStorage.setItem("ui",L);ui()};
+const BUILD="2026-12-08.1",EXP={eng:"5.6",pro:"9.8"};
+function vOf(txt){const m=/(?:\u2014|--)?\s*VERSION\s+([0-9]+(?:\.[0-9]+)*)/i.exec((txt||"").slice(0,4000));return m?m[1]:""}
+function cmpv(a,b){const A=a.split(".").map(Number),B=b.split(".").map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x<y?-1:1}return 0}
+function refreshUI(){const t=T[L],rows=[],bad=[];
+rows.push([t.bApp,BUILD,"good"]);
+rows.push([t.bExp,"engine v"+EXP.eng+" · profile v"+EXP.pro,""]);
+for(const[k,lab]of[["eng",t.bEng],["pro",t.bPro]]){
+ const raw=localStorage.getItem("cv_"+k)||"",v=vOf(raw);
+ if(!raw){rows.push([lab,t.bNone,"bad"]);bad.push(lab);continue}
+ if(!v){rows.push([lab,t.bUnknown,"warnx"]);bad.push(lab);continue}
+ if(cmpv(v,EXP[k])<0){rows.push([lab,"v"+v+" — "+t.bOld,"warnx"]);bad.push(lab)}
+ else rows.push([lab,"v"+v+" — "+t.bOk,"good"]);}
+$("reflist").innerHTML=rows.map(r=>'<div class="rv"><span>'+esc(r[0])+'</span><span class="'+r[2]+'">'+esc(r[1])+'</span></div>').join("");
+const vd=$("refverdict");vd.className="verdict "+(bad.length?"no":"ok");
+vd.textContent=bad.length?t.bNeed:t.bFine;}
+$("refbtn").onclick=()=>{refreshUI();$("refp").classList.toggle("hide")};
+$("refx").onclick=()=>$("refp").classList.add("hide");
+$("refgo").onclick=()=>{location.replace(location.pathname+"?r="+Date.now())};
+try{if(location.search.indexOf("?r=")==0)history.replaceState(null,"",location.pathname)}catch(e){}
 for(const k of["eng","pro"])$("f_"+k).onchange=async e=>{const f=e.target.files[0];if(!f)return;localStorage.setItem("cv_"+k,await f.text());st()};
 $("clr").onclick=()=>{localStorage.removeItem("cv_eng");localStorage.removeItem("cv_pro");st()};
 function build(){const t=T[L],eng=localStorage.getItem("cv_eng"),pro=localStorage.getItem("cv_pro"),jd=$("jd").value.trim();
