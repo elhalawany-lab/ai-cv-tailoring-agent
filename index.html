@@ -469,6 +469,7 @@ function scoreAll(){const t=T[L],box=$("score"),jd=$("jd").value.trim();
 }
 
 // ===== v3.3 master-compliance gate: block export when the reply drops or changes facts =====
+let gateWarn=[];
 function gateIssues(){
  const profRaw=localStorage.getItem('cv_pro')||'';
  if(!doc.length||!profRaw) return null;
@@ -541,7 +542,7 @@ function gateIssues(){
  // 7 broken glyphs
  const bad=cv.match(/[\u25A1\u25A0\uFFFD\u2610\u2612]/g);
  if(bad) out.push([T.g,[...new Set(bad)].join(' ')]);
- return out;
+ gateWarn=warn; return out;
 }
 function gate(){
  const prev=document.getElementById('prev'); if(!prev) return null;
@@ -554,7 +555,7 @@ function gate(){
  if(!iss.length){
   el.className='gate ok';
   el.innerHTML='<b>'+(ar?'✓ السيرة مطابقة للماستر':'✓ CV matches the master')+'</b>'
-   +(warn&&warn.length?'<div class="warn">⚠ '+warn.map(esc).join('<br>⚠ ')+'</div>':'')
+   +(gateWarn&&gateWarn.length?'<div class="warn">⚠ '+gateWarn.map(esc).join('<br>⚠ ')+'</div>':'')
    +'<div style="font-size:12px;opacity:.8">'+(ar?'كل الألقاب من السجل، وكل صاحب عمل ورقم موجود، والأقسام كاملة.':'All titles come from the registry, every employer and figure is present, and all sections are there.')+'</div>';
   if(dx)dx.disabled=false; if(pf)pf.disabled=false;
   return [];
