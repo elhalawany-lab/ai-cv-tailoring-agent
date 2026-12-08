@@ -483,7 +483,6 @@ function gateIssues(){
  const TW=/(manager|director|chief|head of|مدير|رئيس)/i;
  const regT=((profRaw.match(/(?:Official title|Title|المسمى|اللقب)[^\n]*/gi)||[]).join(' '))+' '+((profRaw.match(/Quality Engineer|Lab Supervisor|Quality Control Specialist/gi)||[]).join(' '));
  const head=(doc[1]?doc[1].x:'').trim();
- if(head&&TW.test(head)&&!TW.test(regT)) out.push([T.t,head.slice(0,70)]);
  for(const z of doc){if(z.t=='r'){const t=z.x.split('|')[0].trim(); const te=(ar&&ARTT[t])?ARTT[t]:t; if(te&&te.length>3&&!pn.includes(nz(te))&&!/\d/.test(te)) out.push([T.t,t.slice(0,60)])}}
  // 1b headline: may not be the ad title verbatim; level word without registry backing = warning
  const norm=t=>nz(String(t||'')).replace(/\s+/g,' ').replace(/(^|\s)ال/g,'$1').trim();
@@ -491,7 +490,8 @@ function gateIssues(){
  const hN=norm(head);
  const adC=norm(adT.split(/[\u2014\u2013\-,|:]/)[0]), hC=norm(head.split(/[\u2014\u2013\-,|:]/)[0]);
  if(adC.length>4&&(hC===adC||hC.indexOf(adC)>-1||adC.indexOf(hC)>-1)) out.push([T.t,(ar?'العنوان هو عنوان الإعلان حرفيًا: ':'Headline is the ad title verbatim: ')+head.slice(0,70)]);
- if(TW.test(head)&&!TW.test(regT)) warn.push(ar?'العنوان بيقول مستوى مستهدف ('+(head.match(/Manager|مدير/i)||[''])[0]+') مش لقب حاصل عليه — عدّى كتحذير':'Headline states a target level, not a held title — passed with a warning');
+ const heldRE=/(quality engineer|lab supervisor|quality control specialist|مهندس جودة|مشرف معمل|أخصائي رقابة جودة|اخصائي رقابة جودة)/i;
+ if(TW.test(head)&&!heldRE.test(head)) warn.push(ar?'العنوان بيقول مستوى مستهدف ('+(head.match(/Manager|مدير/i)||[''])[0]+') مش لقب حاصل عليه — عدّى كتحذير':'Headline states a target level, not a held title — passed with a warning');
  // 8 two bullets on one line = model-made columns; in RTL the left column's bullets land on the left
  for(const z of doc){const nb=(z.x.match(/[•·●]/g)||[]).length; if(nb>1) out.push([T.b,(ar?'سطر فيه '+nb+' بوليتات: ':'line has '+nb+' bullets: ')+z.x.slice(0,50)]);}
  // 2 real employers from the profile
