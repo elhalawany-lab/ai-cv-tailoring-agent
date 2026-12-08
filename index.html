@@ -36,6 +36,7 @@ label{display:block;font-weight:600;margin:8px 0 4px}.st{font-size:13px;color:#4
 #score .dim{display:flex;justify-content:space-between;border-bottom:1px dashed #d5dce6;padding:4px 0;font-size:13px}
 .bar{height:8px;background:#e3e9f1;border-radius:6px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%}
 .ok{background:#1b7f4b}.mid{background:#c98a00}.low{background:#b3261e}
+.hbtns{display:flex;gap:8px;align-items:center}
 #refp{position:fixed;inset-inline-end:12px;top:56px;z-index:60;width:min(430px,94vw);background:#fff;border:1px solid #c7d2e0;border-radius:12px;box-shadow:0 12px 30px rgba(15,35,64,.18);padding:14px 16px;font-size:13px;line-height:1.55;text-align:start}
 #refp.hide{display:none}#refp h3{margin:0 0 8px;font-size:14px;color:#1f3864}
 #refp .rv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #d5dce6;padding:4px 0}
@@ -46,7 +47,7 @@ label{display:block;font-weight:600;margin:8px 0 4px}.st{font-size:13px;color:#4
 #refp .verdict.ok{background:#e7f6ee;border:1px solid #9ed8b6}#refp .verdict.no{background:#fdecea;border:1px solid #f0b4ae}
 @media print{body *{visibility:hidden}#prev,#prev *{visibility:visible}#prev{position:absolute;inset:0;border:0;padding:0;border-radius:0}#prev h2,#prev .cvj{break-after:avoid}#prev li{break-inside:avoid}@page{size:A4;margin:0.95cm 1.25cm}}
 </style></head><body>
-<header><h1 id="ttl"></h1><button class="btn alt" id="refbtn"></button><button class="btn alt" id="langb"></button></header>
+<header><h1 id="ttl"></h1><div class="hbtns"><button class="btn alt" id="refbtn"></button><button class="btn alt" id="langb"></button></div></header>
 <div id="refp" class="hide"><h3 id="refh"></h3><div id="reflist"></div><div class="verdict" id="refverdict"></div><div class="acts"><button class="btn" id="refgo"></button><button class="btn alt" id="refx"></button></div><small id="refnote"></small></div>
 <nav><button data-t="setup"></button><button data-t="build"></button><button data-t="result"></button><button data-t="letter"></button></nav>
 <main>
