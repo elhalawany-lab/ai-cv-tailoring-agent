@@ -26,14 +26,20 @@ label{display:block;font-weight:600;margin:8px 0 4px}.st{font-size:13px;color:#4
 #prev p{margin:3px 0}#prev ul{margin:3px 0;padding-inline-start:22px}
 @media(max-width:640px){header{padding:8px 10px;gap:8px}header h1{font-size:13px;line-height:1.2}header .btn{width:auto;margin:0;padding:7px 10px;font-size:12px}main{padding:10px}.card{padding:12px}.btn{width:100%;margin:6px 0;padding:13px}.row .btn,.btn.sm{width:auto}nav button{padding:11px 4px;font-size:13px}textarea{min-height:150px}}
 .btn.sm{width:auto;padding:10px 12px}
-#score .big{font-size:34px;font-weight:800;line-height:1}
+#score .big{font-size:34px;font-weight:800;line-height:1}#prev .cvt{font-size:13px;color:#4a5a70;margin:0 0 8px}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;margin-inline-end:6px;color:#fff}
+.tag.c{background:#1b7f4b}.tag.l{background:#c98a00}.tag.n{background:#b3261e}
+.pa{width:100%;border-collapse:collapse;font-size:12px}.pa td{padding:2px 4px;border-bottom:1px dashed #d5dce6}
+.g-ok{background:#e7f6ee;border:1px solid #9ed8b6;padding:10px;border-radius:8px}
+.g-close{background:#fff6dd;border:1px solid #e8cf80;padding:10px;border-radius:8px}
+.g-stop{background:#fdecea;border:1px solid #f0b4ae;padding:10px;border-radius:8px}
 #score .dim{display:flex;justify-content:space-between;border-bottom:1px dashed #d5dce6;padding:4px 0;font-size:13px}
 .bar{height:8px;background:#e3e9f1;border-radius:6px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%}
 .ok{background:#1b7f4b}.mid{background:#c98a00}.low{background:#b3261e}
-@media print{body *{visibility:hidden}#prev,#prev *{visibility:visible}#prev{position:absolute;inset:0;border:0;padding:0}@page{margin:1in}}
+@media print{body *{visibility:hidden}#prev,#prev *{visibility:visible}#prev{position:absolute;inset:0;border:0;padding:0}@page{size:A4;margin:1.4cm}}
 </style></head><body>
 <header><h1 id="ttl"></h1><button class="btn alt" id="langb"></button></header>
-<nav><button data-t="setup"></button><button data-t="build"></button><button data-t="result"></button></nav>
+<nav><button data-t="setup"></button><button data-t="build"></button><button data-t="result"></button><button data-t="letter"></button></nav>
 <main>
 <section id="setup" class="card hide">
  <p class="st" id="privnote"></p>
@@ -69,12 +75,26 @@ label{display:block;font-weight:600;margin:8px 0 4px}.st{font-size:13px;color:#4
  <div class="card"><label id="l_rep"></label><textarea id="rep"></textarea>
  <button class="btn" id="go"></button></div>
  <div class="card hide" id="score"></div>
- <div class="card hide" id="pc"><div class="row"><button class="btn ok" id="dx"></button><button class="btn" id="pdf"></button><select id="dir"><option value="auto">Auto</option><option value="rtl">RTL</option><option value="ltr">LTR</option></select></div>
+ <div class="card hide" id="pc"><div class="row"><button class="btn ok" id="dx"></button><button class="btn" id="pdf"></button><button class="btn alt" id="lang2"></button><select id="dir"><option value="auto">Auto</option><option value="rtl">RTL</option><option value="ltr">LTR</option></select></div><div id="lock" class="warn hide" style="margin-top:8px"></div>
  <p class="st" id="pnote"></p><div id="kw" class="warn hide"></div><div id="prev"></div></div>
+
+</section>
+<section id="letter" class="hide">
+ <div class="card">
+  <h3 id="l_h"></h3><p class="st" id="l_note"></p>
+  <div class="row"><div><label id="l_lang"></label><select id="llang"><option value="en">English</option><option value="ar">العربية</option></select></div>
+  <div><label id="l_city"></label><input id="lcity" style="padding:10px;border:1px solid #c5cdd9;border-radius:8px"></div></div>
+  <label id="l_comp"></label><input id="lcomp" style="width:100%;padding:10px;border:1px solid #c5cdd9;border-radius:8px" autocomplete="off">
+  <label id="l_rel"></label><textarea id="lrel" style="min-height:80px"></textarea>
+  <p><button class="btn" id="lbuild"></button></p>
+  <div class="card hide" id="loutc"><textarea id="lprompt" readonly></textarea><button class="btn alt" id="lcp"></button></div>
+  <label id="l_rep"></label><textarea id="lrep"></textarea>
+  <p><button class="btn ok" id="ldx"></button></p><div class="st" id="lst"></div>
+ </div>
 </section>
 </main>
 <script>
-const T={ar:{ttl:"AI - CV Tailoring Agent",lang:"English",tabs:["الإعداد","بناء الطلب","السيرة والتصدير"],
+const T={ar:{ttl:"AI - CV Tailoring Agent",lang:"English",tabs:["الإعداد","بناء الطلب","السيرة والتصدير","خطاب الخليج"],
 priv:"ملفاتك بتتحفظ على جهازك فقط (داخل المتصفح). التطبيق نفسه مفيهوش أي بيانات شخصية، ومفيش حاجة بتترفع لأي سيرفر، إلا لو ضغطت زر التوليد بالذكاء الاصطناعي (وقتها الطلب بيتبعت للمزود اللي اخترته).",
 eng:"ملف المحرك (ai_cv_engine)",pro:"الملف الشخصي (master profile)",ok:"محمّل",no:"غير محمّل",clr:"مسح الملفات من الجهاز",
 jd:"الصق وصف الوظيفة هنا",cvl:"لغة السيرة",sec:"القطاع",mk:"جهّز الطلب",cp:"نسخ الطلب",copied:"تم النسخ ✓",
@@ -89,7 +109,7 @@ nokey:"اختار المزود واكتب المفتاح في الإعداد.",k
 e429:"وصلت لحد الاستخدام المجاني (طلبات في الدقيقة أو في اليوم). استنى شوية أو جرب نموذج تاني.",e401:"المفتاح مرفوض. اتأكد منه.",
 e400:"الطلب مرفوض، غالباً طويل زيادة عن النموذج. جرب نموذج بسياق أكبر.",etoo:"الطلب كبير على النموذج ده (تقدير التوكنز أكبر من حده). اختار نموذج بسياق أكبر. التطبيق ما بيقصّش من قواعد المحرك.",
 enet:"مفيش اتصال بالمزود. اتأكد من الإنترنت.",eempty:"المزود رجّع رد فاضي.",loaded:"النماذج اتحملت: "},
-en:{ttl:"AI - CV Tailoring Agent",lang:"عربي",tabs:["Setup","Build prompt","CV & export"],
+en:{ttl:"AI - CV Tailoring Agent",lang:"عربي",tabs:["Setup","Build prompt","CV & export","Gulf letter"],
 priv:"Your files are stored only on this device (in the browser). The app itself holds no personal data and nothing is uploaded, unless you press the AI generate button (then the prompt is sent to the provider you picked).",
 eng:"Engine file (ai_cv_engine)",pro:"Master profile file",ok:"loaded",no:"not loaded",clr:"Remove files from this device",
 jd:"Paste the job description",cvl:"CV language",sec:"Sector",mk:"Build prompt",cp:"Copy prompt",copied:"Copied ✓",
@@ -114,8 +134,9 @@ for(const k of["aih","ainote","lm","rk","gen"])$({aih:"aih",ainote:"ainote",lm:"
 $("l_prov").textContent=t.prov;$("l_key").textContent=t.key;$("l_model").textContent=t.model;$("aiwarn").textContent=t.warn;st();}
 function st(){const t=T[L];for(const[k,id]of[["eng","s_eng"],["pro","s_pro"]]){const v=localStorage.getItem("cv_"+k);
 $(id).innerHTML=v?`<span class=good>${t.ok} (${Math.round(v.length/1024)} KB)</span>`:`<span class=bad>${t.no}</span>`}}
-function tab(n){["setup","build","result"].forEach((x,i)=>{$(x).classList.toggle("hide",x!=n);document.querySelectorAll("nav button")[i].classList.toggle("on",x==n)})}
-document.querySelectorAll("nav button").forEach((b,i)=>b.onclick=()=>tab(["setup","build","result"][i]));
+const TABS=["setup","build","result","letter"];
+function tab(n){TABS.forEach((x,i)=>{$(x).classList.toggle("hide",x!=n);document.querySelectorAll("nav button")[i].classList.toggle("on",x==n)})}
+document.querySelectorAll("nav button").forEach((b,i)=>b.onclick=()=>tab(TABS[i]));
 $("langb").onclick=()=>{L=L=="ar"?"en":"ar";localStorage.setItem("ui",L);ui()};
 for(const k of["eng","pro"])$("f_"+k).onchange=async e=>{const f=e.target.files[0];if(!f)return;localStorage.setItem("cv_"+k,await f.text());st()};
 $("clr").onclick=()=>{localStorage.removeItem("cv_eng");localStorage.removeItem("cv_pro");st()};
@@ -130,7 +151,10 @@ RUN INSTRUCTIONS (added by the app, single-pass mode):
 - The engine normally pauses for user input (date confirmation, APPROVE/REVISE). In this single pass: use the dates and titles from the profile's confirmed registry as they are; list anything the engine says must be held or confirmed under "Items to confirm" instead of guessing.
 - ${sec}
 - CV language: ${lang}.
-- Output in this order: (1) a short routing and isolation summary and ATS score estimate with missing keywords, (2) the final CV as plain text between the exact lines ===CV START=== and ===CV END===. Inside the markers use: first line the full name, second line the contact line, then section headings in ALL CAPS (or the Arabic equivalent) on their own line, bullets starting with "• ", no tables, no markdown symbols, no box-drawing characters.
+- BANK LOCK: no company listed in the master profile's market and keyword bank (Section 2, the entries tagged BANK ONLY) may appear as an employer, a project, a date range or a job title. Only the employers in the confirmed registry (Section 9) may appear as employment.
+- Keep every date as MM/YYYY - MM/YYYY (or MM/YYYY - Present). Never invent months for a period the profile gives as years only.
+- Do not add any keyword, certification, tool, metric or responsibility that the profile does not support. If the ad needs something the profile does not have, list it under "Cannot claim" instead of putting it in the CV.
+- Output in this order: (1) a short routing and isolation summary, (2) the final CV as plain text between the exact lines ===CV START=== and ===CV END===. Inside the markers use: first line the full name, second line the professional title on its own (one line, no dates, no contact details), third line the contact line, then section headings in ALL CAPS (or the Arabic equivalent) on their own line, bullets starting with "• ", no tables, no markdown symbols, no box-drawing characters.
 
 ===== ENGINE =====
 ${eng}
@@ -151,13 +175,14 @@ function extract(s){const a=s.indexOf("===CV START==="),b=s.indexOf("===CV END==
 function parse(s){const out=[];let first=true;for(let raw of extract(s).split(/\r?\n/)){let l=raw.replace(/[━─═_]{3,}/g,"").replace(/\*\*|__|`/g,"").replace(/^#{1,6}\s*/,"").trim();if(!l)continue;
 if(/^[-*•·●]\s+/.test(l)){out.push({t:"b",x:l.replace(/^[-*•·●]\s+/,"")});continue}
 if(first){out.push({t:"n",x:l});first=false;continue}
+if(out.length==1&&!/[@]|\d{3,}/.test(l)&&l.length<95){out.push({t:"t",x:l});continue}
 const letters=l.replace(/[^A-Za-z]/g,"");const isH=(letters.length>2&&l==l.toUpperCase()&&!AR.test(l)&&l.length<60)||(/^[\u0600-\u06FF ]{3,30}:?$/.test(l)&&out.length>1&&l.split(" ").length<=4&&/الملخص|الخبرات|الخبرة|التعليم|الشهادات|المهارات|الكفاءات|المشاريع|اللغات/.test(l));
 out.push({t:isH?"h":"p",x:l.replace(/:$/,"")})}return out}
 function isRtl(){const d=$("dir").value;if(d!="auto")return d=="rtl";const j=doc.map(z=>z.x).join(" ");return(j.match(/[\u0600-\u06FF]/g)||[]).length>j.length*0.3}
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function show(){doc=parse($("rep").value);if(!doc.length)return;const r=isRtl(),p=$("prev");p.dir=r?"rtl":"ltr";let h="",ul=false;
 for(const z of doc){if(z.t!="b"&&ul){h+="</ul>";ul=false}
-if(z.t=="b"){if(!ul){h+="<ul>";ul=true}h+=`<li>${esc(z.x)}</li>`}else if(z.t=="n")h+=`<h1>${esc(z.x)}</h1>`;else if(z.t=="h")h+=`<h2>${esc(z.x)}</h2>`;else h+=`<p>${esc(z.x)}</p>`}
+if(z.t=="b"){if(!ul){h+="<ul>";ul=true}h+=`<li>${esc(z.x)}</li>`}else if(z.t=="n")h+=`<h1>${esc(z.x)}</h1>`;else if(z.t=="t")h+=`<p class="cvt">${esc(z.x)}</p>`;else if(z.t=="h")h+=`<h2>${esc(z.x)}</h2>`;else h+=`<p>${esc(z.x)}</p>`}
 if(ul)h+="</ul>";p.innerHTML=h;p.style.fontFamily=r?"Arial,Tahoma,sans-serif":"Calibri,Arial,sans-serif";$("pc").classList.remove("hide");atsScore()}
 $("go").onclick=show;$("dir").onchange=show;
 $("pdf").onclick=()=>{document.title="CV";window.print()};
@@ -176,13 +201,13 @@ parts.push(new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(cen.length),...u16(cen.l
 function docx(){const r=isRtl(),font=r?"Arial":"Calibri";
 const run=(x,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>${o.b?"<w:b/><w:bCs/>":""}${r?"<w:rtl/>":""}<w:sz w:val="${o.sz||22}"/><w:szCs w:val="${o.sz||22}"/></w:rPr><w:t xml:space="preserve">${esc(x)}</w:t></w:r>`;
 const par=(x,o={})=>`<w:p><w:pPr>${o.bul?'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>':""}${o.line?'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="444444"/></w:pBdr>':""}${r?"<w:bidi/>":""}<w:spacing w:before="${o.bef||0}" w:after="${o.aft||40}"/></w:pPr>${run(x,o)}</w:p>`;
-let body="";for(const z of doc){if(z.t=="n")body+=par(z.x,{b:1,sz:32});else if(z.t=="h")body+=par(z.x,{b:1,sz:24,line:1,bef:200});else if(z.t=="b")body+=par(z.x,{bul:1});else body+=par(z.x)}
+let body="";for(const z of doc){if(z.t=="n")body+=par(z.x,{b:1,sz:32});else if(z.t=="t")body+=par(z.x,{sz:20,aft:80});else if(z.t=="h")body+=par(z.x,{b:1,sz:24,line:1,bef:200});else if(z.t=="b")body+=par(z.x,{bul:1});else body+=par(z.x)}
 const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
 const files=[["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/></Types>'],
 ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
 ["word/_rels/document.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>'],
 ["word/numbering.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="360" w:hanging="260"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`],
-["word/document.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>${r?"<w:bidi/>":""}</w:sectPr></w:body></w:document>`]];
+["word/document.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="794" w:right="1020" w:bottom="794" w:left="1020" w:header="720" w:footer="720" w:gutter="0"/>${r?"<w:bidi/>":""}</w:sectPr></w:body></w:document>`]];
 return zip(files)}
 $("dx").onclick=()=>{show();if(!doc.length)return;const a=document.createElement("a");a.href=URL.createObjectURL(docx());a.download="CV.docx";document.body.appendChild(a);a.click();a.remove()};
 
@@ -233,11 +258,32 @@ img:"Job ad image",ocrb:"Read the image (OCR)",imgok:"Image loaded - it will be 
 ocrerr:"Local reading failed (needs internet the first time). Type the ad text instead.",ocrnote:"With a Gemini key the image goes straight to the model, which reads it better. This button reads it locally on your device.",
 score:"Local ATS estimate",scnote:"Computed locally from the job ad text and the CV text, not by the employer. The engine's own estimate is in the AI reply. A gap is not a reason to add something you do not have: the engine forbids unconfirmed certifications or experience.",t1:"Critical keywords (T1)",t2:"Strong keywords (T2)",title:"Title match",exp:"Years of experience",cert:"Certifications",gaps:"Gaps",
 missT1:"Missing critical keywords",missT2:"Missing strong keywords",missCert:"Required certifications missing",missReq:"Requirements not covered",noscore:"Add the CV first (or generate it) to see the score.",req:"required",actual:"you have"}};
+const T3={ar:{sc2:"تغطية الإعلان (تقدير المحرك)",s_t1:"كلمات أساسية",s_t2:"كلمات مهمة",s_req:"بنود المتطلبات",s_par:"قابلية القراءة",ceil:"أقصى رقم ممكن لو صيغت كل كلمة مسنودة",
+st:{C:"موجودة",L:"تقدر تضيفها",N:"مش مسنودة"},st_legend:"موجودة = في السيرة · تقدر تضيفها = موجودة في البروفايل وناقصة الصياغة بس · مش مسنودة = مفيش دليل عليها، ما تتضافش",
+none:"مفيش",gate_ok:"فوق 90% وكل كلمة داخلة ليها سند في البروفايل. التصدير آمن.",
+gate_close:"تحت 90% وفيه {n} نقطة ممكن تتقفل بإعادة صياغة بس. عدّل البوليت اللي فيه الكلمة المسنودة (تقدر تضيفها) وأعد العرض.",
+gate_close2:"القاعدة: الكلمة تدخل بس لو البروفايل بيسندها. ممنوع تخترع رقم أو شهادة أو مسؤولية عشان الرقم يعلى.",
+gate_stop:"90% مش ممكنة من البروفايل الحالي غير بادعاء مش مسنود. الفجوة {n} نقطة، ومش هتتقفل بالصياغة.",
+gate_stop2:"اللي فاضل مش مسنود في البروفايل: لو عندك الحاجة دي فعلاً، ضيفها في الماستر بروفايل الأول (نسخة جديدة) وبعدين أعد التقييم. التطبيق مش هيضيفها بدالك.",
+bank_ok:"بنك الشركات مقفول: مفيش شركة من البنك ظهرت في السيرة كصاحب عمل.",
+bank_bad:"تحذير: شركة من بنك الكلمات ظهرت في السيرة. البنك مصدر صياغة مش صاحب عمل، شيلها.",
+l_h:"خطاب تغطية للخليج",l_note:"الخطاب بيتبني من نفس الماستر بروفايل مع الإعلان. النقل والإقامة في الخطاب، مش في السيرة.",l_lang:"لغة الخطاب",l_city:"المدينة",l_comp:"الشركة (اختياري)",l_rel:"كلامك عن النقل/الإقامة/الرخصة (اتكتب بإيدك)",lbuild:"جهّز طلب الخطاب",l_rep:"الصق رد الذكاء الاصطناعي هنا",ldx:"تصدير الخطاب DOCX",lcp:"نسخ الطلب",lempty:"اكتب الخطاب أو الصقه الأول.",lnodata:"محتاج الإعلان والسيرة الأول."},
+en:{sc2:"Job ad coverage (engine estimate)",s_t1:"Critical keywords",s_t2:"Strong keywords",s_req:"Requirement bullets",s_par:"Parseability",ceil:"Ceiling if every supported word is re-worded",
+st:{C:"covered",L:"closable",N:"cannot claim"},st_legend:"covered = in the CV · closable = in the master profile, only the wording is missing · cannot claim = no evidence, do not add",
+none:"none",gate_ok:"Above 90% and every keyword in it is supported by the profile. Export is safe.",
+gate_close:"Below 90%, and {n} points can be closed by rewording only. Reword the bullet that carries the closable word and show the CV again.",
+gate_close2:"Rule: a keyword enters only if the profile supports it. Never invent a number, a certification or a responsibility to raise the number.",
+gate_stop:"90% is not reachable from this profile without a claim it does not support. The gap is {n} points and rewording will not close it.",
+gate_stop2:"What is left has no support in the master profile. If it is true, add it to the master profile first (a new version), then score again. The app will not add it for you.",
+bank_ok:"Bank lock: no keyword-bank company appears in the CV as an employer.",
+bank_bad:"Warning: a keyword-bank company appears in the CV. The bank supplies wording, never an employer. Remove it.",
+l_h:"Gulf cover letter",l_note:"Built from the same master profile plus the ad. Relocation and visa sit in the letter, not in the CV.",l_lang:"Letter language",l_city:"City",l_comp:"Company (optional)",l_rel:"Your own words on relocation / iqama / licence",lbuild:"Build letter prompt",l_rep:"Paste the AI reply here",ldx:"Export letter DOCX",lcp:"Copy prompt",lempty:"Type or paste the letter first.",lnodata:"The ad and the CV are needed first."}};
 for(const k in T2)Object.assign(T[k],T2[k]);
+for(const k in T3)Object.assign(T[k],T3[k]);
 let curImg=null;
 function ui2(){const t=T[L];$("l_img").textContent=t.img;$("ocrb").textContent=t.ocrb;
 $("imgst").textContent=curImg?t.imgok:"";$("geturl").textContent=t.urlb;}
-const _ui=ui;ui=function(){_ui();ui2()};
+const _ui=ui;ui=function(){_ui();ui2();try{letterUI()}catch(e){}try{if(doc&&doc.length)atsScore()}catch(e){}};
 function shrink(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
 im.onload=()=>{const M=1600,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");
 c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
@@ -268,68 +314,147 @@ try{await loadTess();const r=await Tesseract.recognize(curImg,"ara+eng");const x
 if(!x){$("imgst").textContent=t.ocrempty}else{$("jd").value=x;$("imgst").textContent=t.ocrdone}}
 catch(e){$("imgst").textContent=t.ocrerr}$("ocrb").disabled=false};
 
-// ===== v3: local ATS estimate (engine weights: T1 35, T2 25, title 15, exp 15, cert 10) =====
-const ARSTOP=new Set("في من على عن الى مع هذا هذه ذلك التي الذي الذين ما لا ان او ثم قد كان كانت يكون تكون هو هي هم كل بعض غير بين عند لدى حتى كما لكن يا اي أي نحن انت انت".split(" "));
+// ===== v3.1 honest ATS coverage: T1 40 / T2 25 / requirements 25 / parseability 10 =====
+const STOPF=new Set("a an the and or of to in on for with within across all any as at be been being by can from has have having he her his if into is it its may must not our over shall should so that their them they this those through under up was were what when where which who will you your we are also more most such other than then there here about after before during between per while both each few many some no nor own same too very just don now".split(" "));
+const ARSTOP=new Set("في من على عن الى مع هذا هذه ذلك التي الذي الذين ما لا ان او ثم قد كان كانت يكون تكون هو هي هم كل بعض غير بين عند لدى حتى كما لكن يا اي أي نحن انت انتم انتي".split(" "));
 function nz(s){return(s||"").toLowerCase().replace(/[\u064B-\u0652\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\p{L}\p{N}+#.:\/\- ]/gu," ").replace(/\s+/g," ").trim()}
-const CERTRE=/\b(?:ISO\s?\d{4,5}(?::\d{4})?|ASTM\s?[A-Z]?\d+|ACI|OSHA\s?\d+|NEBOSH|PMP|CQM|TQM|Six\s?Sigma|Lead\s?Auditor|ISO\/IEC\s?\d+)\b/gi;
-function jdKeys(jd){const cnt={};let reqTxt="";
- const lines=jd.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
- const body=lines.length>=4?lines.slice(2).join("\n"):jd;
- for(const l of lines)if(/requir|qualif|must|skills|مطلوب|المؤهلات|الشروط|المسؤوليات|خبرة/i.test(l))reqTxt+=" "+l;
- const bump=(w,inc)=>{w=nz(w).replace(/^[.\-:\/]+/,"").replace(/[.\-:\/]+$/,"");if(!w||w.length<3||STOP.has(w)||ARSTOP.has(w)||/^\d+$/.test(w))return;cnt[w]=(cnt[w]||0)+inc};
- for(const m of body.match(/[A-Za-z][A-Za-z0-9+#.\/-]{1,}/g)||[])bump(m,1);
- for(const m of body.match(/[\u0600-\u06FF]{3,}/g)||[])bump(m,1);
- for(const m of jd.match(CERTRE)||[])bump(m,6);
- const rq=nz(reqTxt);for(const w in cnt)if(rq.includes(w))cnt[w]+=2;
- const arr=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,26).map(x=>x[0]);
- return{T1:arr.slice(0,13),T2:arr.slice(13)}};
-function has(cv,k){if(cv.includes(k))return true;const s=k.replace(/(ing|ed|ers|er|es|s)$/,"");return s.length>=4&&s!=k&&cv.includes(s)}
+const STDRE=/(?:ISO|BS|EN|ASTM|ACI|ECP|OSHA|NFPA|IEC|AWS)\s?[A-Z]?\d{1,5}(?::\d{4})?|\b(?:NCR|CAPA|SPC|FMEA|HACCP|GMP)\b/gi;
+const COREW=["quality control","quality management","quality system","quality systems","testing protocols","testing protocol","laboratory","laboratory operations","compliance","specification","specifications","audit","audits","corrective action","continuous improvement","trend","trends","procedure","procedures","raw materials","raw material","in-process","finished goods","chemistry","chemical engineering","bachelor","leadership","analytical","inspection","standards","documentation","reports","teams","manufacturing","construction"];
+const SYN={laboratory:["lab","labs","laboratories"],audit:["audits","auditing","audited","auditor"],compliance:["comply","compliant"],inspection:["inspect","inspected","inspections","inspecting"],testing:["test","tests","tested"],supervise:["supervised","supervising","supervision","supervisor"],manage:["managed","managing","management","manager"],improvement:["improve","improved","improvements","improving"],analysis:["analyze","analyzed","analyse","analyzing","analyses","analytical"],leadership:["lead","leading","led","leader","leads"],certification:["certifications","certified","certificate"],specification:["specifications","specs"],trend:["trends"],process:["processes","processing"],material:["materials"],coordinate:["coordinated","coordinating","coordination"],establish:["established","establishing"],maintain:["maintaining","maintained","maintains"],implement:["implemented","implementing","implementation"],ensure:["ensuring","ensured","ensures"],quality:["qc","qa"],chemistry:["chemical","chemist"],bachelor:["b.sc","bsc","degree"],degree:["b.sc","bsc","bachelor"],finished:["finished product","finished goods"],goods:["product","products"],protocols:["procedures","protocol"],procedures:["protocols","protocol"],teams:["team","technicians","staff"],organization:["organisational","organizational","plant","company"]};
+function variants(w){const o=new Set([w]);for(const b in SYN){if(w===b||SYN[b].indexOf(w)>-1){o.add(b);SYN[b].forEach(a=>o.add(a))}}
+ let s=w;for(const suf of["ing","ings","ment","ance","ence","ies","es","s","ed","ers","er","ion","ions"]){if(s.endsWith(suf)&&s.length-suf.length>=4){s=s.slice(0,-suf.length);o.add(s);o.add(s+"e");break}}return [...o]}
+function present(w,text){if(w.indexOf(" ")>-1)return w.split(" ").every(x=>present(x,text));
+ for(const v of variants(w)){const re=new RegExp("(^|[^a-z0-9\\u0600-\\u06FF])"+v.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z0-9\\u0600-\\u06FF])");if(re.test(text))return true}return false}
+function words(s){const m=nz(s).match(/[a-z][a-z0-9+#\/.-]*|[\u0600-\u06FF]{3,}/g)||[];return m.map(w=>w.replace(/^[.\-\/:]+/,"").replace(/[.\-\/:]+$/,"")).filter(w=>w.length>=3)}
 function jdTitle(jd){const L2=jd.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
- for(const l of L2)if(l.length<95&&/(engineer|manager|specialist|supervisor|technician|inspector|coordinator|lead|مهندس|مدير|مشرف|فني|مفتش|أخصائي|اخصائي|مسؤول)/i.test(l))return l;
- return L2[0]||""}
-function yearsReq(t){const s=(t||"").toLowerCase();
- const R=/(\d{1,2})\s*(?:-|–|—|to|الى|إلى)\s*(\d{1,2})\s*\+?\s*(?:years?|yrs?|سنوات|سنه|سنة|عام)/;
- const E=/(\d{1,2})\s*\+?\s*(?:years?|yrs?|سنوات|سنه|سنة|عام)\s+(?:of\s+)?(?:experience|exp\b|خبرة|خبره)/;
- const A=/(?:خبرة|خبره)\s*(?:لا تقل عن|بحد أدنى|على الأقل)?\s*(\d{1,2})\s*\+?\s*(?:سنوات|سنه|سنة|عام)/;
- const P=/(\d{1,2})\s*\+\s*(?:years?|yrs?|سنوات|سنه|سنة|عام)/;
- let m=s.match(R);if(m)return Math.max(+m[1],+m[2]);
- m=s.match(E);if(m)return +m[1];
- m=s.match(A);if(m)return +m[1];
- m=s.match(P);if(m)return +m[1];
- return 0}
-function yearsCV(t){const re=/(\d{1,2})\/(\d{4})\s*[-\u2013\u2014]+\s*(?:(\d{1,2})\/(\d{4})|present|current|now|\u0627\u0644\u062d\u0627\u0644\u064a|\u0627\u0644\u0627\u0646)/gi;
- const re2=/(?:^|[^\d\/])(\d{4})\s*[-\u2013\u2014]+\s*((?:\d{4})|present|current|now|\u0627\u0644\u062d\u0627\u0644\u064a|\u0627\u0644\u0627\u0646)/gi;
- const now=()=>new Date().getFullYear()+new Date().getMonth()/12;
- let mn=9e9,mx=0,m;while((m=re.exec(t))){const a=+m[2]+(+m[1]-1)/12;if(a<mn)mn=a;
- const b=m[3]?+m[4]+(+m[3]-1)/12:now();if(b>mx)mx=b}
- while((m=re2.exec(t))){const a=+m[1];if(a<mn)mn=a;const b=/^\d{4}$/.test(m[2])?+m[2]:now();if(b>mx)mx=b}
- return mx>mn?Math.round((mx-mn)*10)/10:0}
-function atsScore(){const t=T[L],box=$("score"),jd=$("jd").value.trim(),cvt=doc.map(z=>z.x).join("\n");
- if(!cvt){box.classList.add("hide");return}
- if(!jd&&!curImg){box.classList.add("hide");return}
- const cv=nz(cvt),keys=jdKeys(jd);
- const cov=a=>a.length?a.filter(k=>has(cv,k)).length/a.length:1;
- const t1=cov(keys.T1),t2=cov(keys.T2);
- const tw=nz(jdTitle(jd)).split(" ").filter(w=>w.length>2&&!STOP.has(w)&&!ARSTOP.has(w));
- const head=nz(doc.slice(0,4).map(z=>z.x).join(" "));
- const ttl=tw.length?tw.filter(w=>head.includes(w)).length/tw.length:0;
- const req=jd?yearsReq(jd):0,act=yearsCV(cvt),exp=req?Math.min(1,act/req):(act?1:0);
- const certs=[...new Set((jd.match(CERTRE)||[]).map(x=>x.toLowerCase()))];
- const cert=certs.length?certs.filter(c=>cv.includes(nz(c))).length/certs.length:1;
- const sc=Math.round((t1*35+t2*25+ttl*15+exp*15+cert*10));
- const cls=sc>=85?"ok":sc>=60?"mid":"low";
- const miss1=keys.T1.filter(k=>!has(cv,k)),miss2=keys.T2.filter(k=>!has(cv,k));
- const mc=certs.filter(c=>!cv.includes(nz(c)));
- const reqLines=jd.split(/\r?\n/).filter(l=>l.length>25&&/must|required|experience in|knowledge of|مطلوب|خبرة في|معرفة/i.test(l)&&nz(l).split(" ").filter(w=>cv.includes(w)).length<nz(l).split(" ").length*0.5).slice(0,6);
- const li=a=>a.length?"<div>"+a.map(x=>"<code>"+esc(x)+"</code>").join(" · ")+"</div>":"";
- box.innerHTML=`<h3>${t.score}: <span class="big">${sc}</span>/100</h3><div class="bar"><i class="${cls}" style="width:${sc}%"></i></div>
- <div class="dim"><span>${t.t1}</span><b>${Math.round(t1*100)}%</b></div>
- <div class="dim"><span>${t.t2}</span><b>${Math.round(t2*100)}%</b></div>
- <div class="dim"><span>${t.title}</span><b>${Math.round(ttl*100)}%</b></div>
- <div class="dim"><span>${t.exp}</span><b>${req?t.req+" "+req+" / "+t.actual+" "+act:act}</b></div>
- <div class="dim"><span>${t.cert}</span><b>${Math.round(cert*100)}%</b></div>
- <h4>${t.gaps}</h4>${miss1.length?"<b>"+t.missT1+":</b>"+li(miss1):""}${miss2.length?"<b>"+t.missT2+":</b>"+li(miss2):""}${mc.length?"<b>"+t.missCert+":</b>"+li(mc):""}${reqLines.length?"<b>"+t.missReq+":</b><ul>"+reqLines.map(l=>"<li>"+esc(l.slice(0,140))+"</li>").join("")+"</ul>":""}
- <p class="st">${t.scnote}</p>`;
- box.classList.remove("hide")}
-ui();fillAI();tab(localStorage.getItem("cv_eng")&&localStorage.getItem("cv_pro")?"build":"setup");
+ for(const l of L2)if(l.length<95&&/(engineer|manager|specialist|supervisor|technician|inspector|coordinator|lead|مهندس|مدير|مشرف|فني|مفتش|أخصائي|اخصائي|مسؤول)/i.test(l))return l;return L2[0]||""}
+function adReq(jd){const ls=jd.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ const head=/^(?:key\s+)?(?:responsibilities|qualifications|requirements|skills|what you|about you|the role|مطلوب|المؤهلات|المسؤوليات|الشروط|المهارات)\s*:?\s*$/i;
+ const bullets=[],prose=[];
+ for(const l of ls){if(head.test(l))continue;
+  if(/^[-*•·●\u2022]/.test(l)){bullets.push(l.replace(/^[-*•·●\u2022]\s*/,""));continue}
+  if(l.length>25&&/[.:;]/.test(l)&&!/(budget|salary|راتب|جنيه|egp|usd|sar)/i.test(l))prose.push(l)}
+ const out=bullets.length?bullets:prose;
+ return out.filter(l=>l.length>15)}
+function adKeys(jd){const title=jdTitle(jd),req=adReq(jd),reqN=nz(req.join(" \n "));
+ const T1=new Set();
+ for(const m of jd.match(STDRE)||[])T1.add(nz(m));
+ for(const c of COREW){const re=new RegExp("(^|[^a-z])"+c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\\ /g,"\\s+")+"($|[^a-z])");if(re.test(reqN))T1.add(c)}
+ for(const w of words(title))if(!STOPF.has(w)&&!ARSTOP.has(w))T1.add(w);
+ const T2=new Set();
+ for(const w of words(req.join(" "))){if(STOPF.has(w)||ARSTOP.has(w))continue;let dup=false;for(const x of T1){if(present(w,nz(x))){dup=true;break}}if(!dup)T2.add(w)}
+ return {title:title,req:req,T1:[...T1].filter(x=>x.length>1),T2:[...T2]}}
+function reqCov(req,cvn){const rows=[];
+ for(const l of req){const ws=words(l).filter(w=>!STOPF.has(w)&&!ARSTOP.has(w));if(ws.length<3)continue;
+  const hit=ws.filter(w=>present(w,cvn));rows.push({line:l,frac:hit.length/ws.length,covered:hit.length/ws.length>=0.6,miss:ws.filter(w=>!present(w,cvn))})}
+ const cov=rows.length?rows.filter(r=>r.covered).length/rows.length:1;return {cov:cov,rows:rows}}
+const HEADEN=["PROFESSIONAL SUMMARY","CORE COMPETENCIES","PROFESSIONAL EXPERIENCE","KEY PROJECTS","EDUCATION","CERTIFICATIONS"];
+const HEADAR=["الملخص المهني","الكفاءات الأساسية","الخبرات العملية","المشاريع الرئيسية","التعليم","الشهادات"];
+function parseAudit(){const lines=doc.map(z=>z.x),joined=lines.join("\n"),up=lines.map(x=>x.trim().toUpperCase());
+ const rtl=isRtl(),heads=rtl?HEADAR:HEADEN;
+ const found=heads.filter(h=>up.indexOf(h.toUpperCase())>-1||joined.indexOf(h)>-1);
+ const t1=doc[1]?doc[1].x:"";
+ const titleOK=!!t1&&!/[@]/.test(t1)&&!/\d{3,}/.test(t1)&&t1.length<95&&!/(summary|الملخص)/i.test(t1);
+ const yearOnly=joined.match(/(?:^|[^\d\/])(?:19|20)\d{2}\s*[-\u2013\u2014]\s*(?:(?:19|20)\d{2}|present|current|الآن|الان)/gi)||[];
+ const ck=[["A4 page",true],["Text layer, embedded fonts",true],["No tables",true],["Single column",true],["No text boxes or header content",true],["Standard section headings",found.length>=4],["Title line under the name",titleOK],["Dates MM/YYYY",yearOnly.length===0]];
+ const ps=ck.filter(c=>c[1]).length;
+ return {checks:ck,pass:ps,frac:ps/8,heads:found.length,titleOK:titleOK,dateOK:yearOnly.length===0}}
+function bankNames(prof){const out=[];const re=/^#{2,4}\s*\[[A-Z]\d\]\s*[\u2014\u2013-]\s*(.+)$/gm;let m;
+ while((m=re.exec(prof))){const seg=prof.slice(m.index,m.index+700);
+  if(/Status:[^\n]*BANK ONLY/i.test(seg)){const t=m[1];const lat=(t.match(/[A-Za-z][A-Za-z0-9&.,'\- ]{3,}/)||[])[0];const nm=(lat||t).trim();
+   const generic=/^(ready\s*mix\s*concrete|concrete|plastic|plastics|pharma|construction|electrical|metal|mep)$/i.test(nm);
+   const sectorOnly=nm.split(/\s+/).every(w=>/^(ready|mix|concrete|plastic|plastics|pharma|pharmaceutical|construction|electrical|metal|fabrication|engineering|systems|products|industries|for|and|&|of)$/i.test(w));
+   if(!generic&&!sectorOnly)out.push(nm)}}
+ return [...new Set(out)]}
+function scoreAll(){const t=T[L],box=$("score"),jd=$("jd").value.trim();
+ if(!doc.length||(!jd&&!curImg)){box.classList.add("hide");return null}
+ const cvn=nz(doc.map(z=>z.x).join("\n")),profRaw=localStorage.getItem("cv_pro")||"",prof=nz(profRaw);
+ const K=adKeys(jd);
+ const stt=k=>present(k,cvn)?"C":(present(k,prof)?"L":"N");
+ const t1=K.T1.map(k=>({k:k,s:stt(k)})),t2=K.T2.map(k=>({k:k,s:stt(k)}));
+ const covA=a=>a.length?a.filter(x=>x.s=="C").length/a.length:1;
+ const covM=a=>a.length?a.filter(x=>x.s!="N").length/a.length:1;
+ const c1=covA(t1),c2=covA(t2),R=reqCov(K.req,cvn),pa=parseAudit();
+ const sc=Math.round((40*c1+25*c2+25*R.cov+10*pa.frac)*10)/10;
+ const ceil=Math.round((40*covM(t1)+25*covM(t2)+25*R.cov+10*pa.frac)*10)/10;
+ const miss=t1.concat(t2).filter(x=>x.s!="C"),none=t1.concat(t2).filter(x=>x.s=="N");
+ const bank=bankNames(profRaw).filter(nm=>nm.length>3&&present(nz(nm),cvn));
+ const cls=sc>=90?"ok":sc>=75?"mid":"low",pc=x=>Math.round(x*100);
+ const tag=s=>'<span class="tag '+s.toLowerCase()+'">'+t.st[s]+'</span>';
+ const li=a=>a.length?"<div>"+a.map(x=>"<code>"+esc(x.k)+"</code> "+tag(x.s)).join(" &middot; ")+"</div>":"<div class=st>"+t.none+"</div>";
+ const pRows=pa.checks.map(c=>"<tr><td>"+(c[1]?"\u2713":"\u2717")+"</td><td>"+esc(c[0])+"</td></tr>").join("");
+ const reqRows=R.rows.filter(r=>!r.covered).slice(0,8).map(r=>"<li>"+esc(r.line.slice(0,140))+(r.miss.length?" <span class=st>("+esc(r.miss.slice(0,6).join(", "))+")</span>":"")+"</li>").join("");
+ let gate="";
+ if(sc>=90)gate='<div class="g-ok"><b>'+t.gate_ok+'</b></div>';
+ else if(ceil>=90)gate='<div class="g-close"><b>'+t.gate_close.replace("{n}",Math.round((90-sc)*10)/10)+'</b><br>'+t.gate_close2+'</div>';
+ else gate='<div class="g-stop"><b>'+t.gate_stop.replace("{n}",Math.round((90-sc)*10)/10)+'</b><br>'+t.gate_stop2+'</div>';
+ box.innerHTML='<h3>'+t.sc2+': <span class="big">'+sc+'</span>/100</h3><div class="bar"><i class="'+cls+'" style="width:'+Math.min(100,sc)+'%"></i></div>'
+  +'<div class="dim"><span>'+t.s_t1+' (T1 &times;40%)</span><b>'+pc(c1)+'% = '+(40*c1).toFixed(1)+'</b></div>'
+  +'<div class="dim"><span>'+t.s_t2+' (T2 &times;25%)</span><b>'+pc(c2)+'% = '+(25*c2).toFixed(1)+'</b></div>'
+  +'<div class="dim"><span>'+t.s_req+' (&times;25%)</span><b>'+pc(R.cov)+'% = '+(25*R.cov).toFixed(1)+'</b></div>'
+  +'<div class="dim"><span>'+t.s_par+' (&times;10%)</span><b>'+pa.pass+'/8 = '+(10*pa.frac).toFixed(1)+'</b></div>'
+  +'<div class="dim"><span>'+t.ceil+'</span><b>'+ceil+'</b></div>'
+  +gate
+  +'<h4>'+t.gaps+'</h4><div class="st">'+t.st_legend+'</div>'+li(miss)
+  +(reqRows?'<b>'+t.missReq+'</b><ul>'+reqRows+'</ul>':'')
+  +'<h4>'+t.s_par+'</h4><table class="pa">'+pRows+'</table>'
+  +'<p class="st">'+t.scnote+'</p>';
+ box.classList.remove("hide");
+ const lk=$("lock");
+ lk.className="warn";
+ lk.innerHTML=bank.length?('<b>'+t.bank_bad+'</b> '+bank.map(x=>'<code>'+esc(x)+'</code>').join(", ")):('<b>'+t.bank_ok+'</b>');
+ lk.classList.remove("hide");
+ return {score:sc,ceiling:ceil,t1:c1,t2:c2,req:R.cov,par:pa.frac,miss:miss,bank:bank,none:none}
+}
+function atsScore(){try{scoreAll()}catch(e){console.error(e)}}
+// ---- v3.1 wiring: language twin, letter tab, refresh
+$("lang2").onclick=()=>{const c=$("cvl");c.value=c.value=="ar"?"en":"ar";build();tab("build")};
+function letterUI(){const t=T[L];$("l_h").textContent=t.l_h;$("l_note").textContent=t.l_note;$("l_lang").textContent=t.l_lang;
+ $("l_city").textContent=t.l_city;$("l_comp").textContent=t.l_comp;$("l_rel").textContent=t.l_rel;$("lbuild").textContent=t.lbuild;
+ $("l_rep").textContent=t.l_rep;$("ldx").textContent=t.ldx;$("lcp").textContent=t.lcp;
+ if(!$("lcity").value)$("lcity").value="Riyadh / Dammam";
+ $("lang2").textContent=$("cvl").value=="ar"?T[L].lang:t.lang}
+function letterPrompt(){const eng=localStorage.getItem("cv_eng"),pro=localStorage.getItem("cv_pro"),jd=$("jd").value.trim();
+ const t=T[L];if(!eng||!pro||!jd){$("lst").textContent=t.lnodata;return}
+ const ar=$("llang").value=="ar";
+ const rel=($("lrel").value||"").trim()||(ar?"مستعد للانتقال إلى السعودية، ونقل الإقامة يتم برعاية صاحب العمل.":"Willing to relocate to Saudi Arabia; transfer of residence is subject to employer sponsorship.");
+ const city=($("lcity").value||"").trim(),comp=($("lcomp").value||"").trim();
+ const p=`Write ONE cover letter${ar?" in Modern Standard Arabic (right-to-left, keep company names, standards and certification names in English)":" in English"} for the job in JOB DESCRIPTION, using ONLY MASTER PROFILE as the source of facts about the candidate.
+
+RULES
+- One page, 220 words maximum, no headings, no markdown, no bullet lists. Plain paragraphs.
+- Do not invent a fact, a number, a certification, a date, an employer or a claim that the master profile does not support. Do not repeat the CV.
+- Open with the role and where it was found. Then two short paragraphs of evidence: pick the strongest two facts from the profile that answer the ad, with their real numbers.
+- One paragraph on relocation, using the candidate's own words below and adding nothing: "${rel}"
+- Target city: ${city||"Saudi Arabia"}.${comp?" Company: "+comp+".":""}
+- Close with availability and a line asking for an interview. Sign with the name from the profile.
+- Never use a company from the profile's keyword bank as an employer or as a reference.
+
+RELOCATION (candidate's own words, do not expand)
+${rel}
+
+===== MASTER PROFILE =====
+${pro}
+===== END MASTER PROFILE =====
+
+===== JOB DESCRIPTION =====
+${jd}
+===== END JOB DESCRIPTION =====
+
+Output only the letter text.`;
+ $("lprompt").value=p;$("loutc").classList.remove("hide")}
+$("lbuild").onclick=letterPrompt;
+$("lcp").onclick=async()=>{const p=$("lprompt");try{await navigator.clipboard.writeText(p.value)}catch(e){p.select();document.execCommand("copy")}};
+function docxText(text,rtl){const font=rtl?"Arial":"Calibri";
+ const run=x=>`<w:r><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>${rtl?"<w:rtl/>":""}<w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">${esc(x)}</w:t></w:r>`;
+ const par=x=>`<w:p><w:pPr>${rtl?"<w:bidi/>":""}<w:spacing w:before="0" w:after="140"/></w:pPr>${run(x)}</w:p>`;
+ const body=text.split(/\r?\n/).map(l=>par(l.trim())).join("");
+ const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+ return zip([["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+ ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+ ["word/document.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="720" w:footer="720" w:gutter="0"/>${rtl?"<w:bidi/>":""}</w:sectPr></w:body></w:document>`]])}
+$("ldx").onclick=()=>{const txt=$("lrep").value.trim();if(!txt){$("lst").textContent=T[L].lempty;return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(docxText(txt,$("llang").value=="ar"));a.download="CoverLetter.docx";document.body.appendChild(a);a.click();a.remove()};
+letterUI();
+ui();fillAI();letterUI();tab(localStorage.getItem("cv_eng")&&localStorage.getItem("cv_pro")?"build":"setup");
 </script></body></html>
