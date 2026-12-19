@@ -1,7 +1,7 @@
 /* AI - CV Tailoring Agent — shortcut build (/go/)
    Cache namespace: aicv_go_ only. This worker never deletes caches that belong
    to the full app (aicv_*) or to other apps on the same domain. */
-const BUILD = "2026-12-19.1";
+const BUILD = "2026-12-19.2";
 const PREFIX = "aicv_go_";
 const CACHE = PREFIX + BUILD;
 const BASE = new URL("./", self.location.href).href;
