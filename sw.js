@@ -1,8 +1,9 @@
-/* AI - CV Tailoring Agent — service worker
-   Cache namespace: aicv_ only. This worker never deletes caches that belong to
-   other apps on the same domain (elhalawany-lab.github.io). */
-const BUILD = "2026-12-19.1";
-const PREFIX = "aicv_";
+/* AI - CV Tailoring Agent — service worker (full app, /)
+   Cache namespace: aicv_app_ only. This worker never touches caches that belong
+   to the /go/ shortcut build (aicv_go_*) or to other apps on the same domain. */
+const BUILD = "2026-12-19.2";
+const PREFIX = "aicv_app_";
+const LEGACY = /^aicv_\d{4}-\d{2}-\d{2}\.\d+$/; // cache name used by builds before 2026-12-19.2
 const CACHE = PREFIX + BUILD;
 const BASE = new URL("./", self.location.href).href;
 const ASSETS = [BASE, BASE + "index.html", BASE + "manifest.json", BASE + "icon.svg", BASE + "icon-192.png", BASE + "icon-512.png"];
@@ -16,7 +17,7 @@ self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(
-      keys.filter((k) => k.indexOf(PREFIX) === 0 && k !== CACHE).map((k) => caches.delete(k))
+      keys.filter((k) => k !== CACHE && (k.indexOf(PREFIX) === 0 || LEGACY.test(k))).map((k) => caches.delete(k))
     );
     await self.clients.claim();
   })());
